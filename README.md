@@ -1,70 +1,17 @@
-# Getting Started with Create React App
+# Vedant Gharat — portfolio preview
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A static portfolio with original copy and graphics. It recreates the reference's public page structure and motion; it does not copy the original site code, media, live accounts, or private services. Fictional project and partner entries are labeled as preview placeholders.
 
-## Available Scripts
+## Build and preview
 
-In the project directory, you can run:
+Run `python3 build.py` and then `python3 verify.py`. Start `python3 -m http.server 8080 --directory dist` and open http://localhost:8080.
 
-### `npm start`
+For Vercel, import this project independently of the old React snapshot. Select **Other**, leave install/build commands empty, and serve **dist** (included in the ZIP). If editing the Python source, regenerate `dist` first. Set `PORTFOLIO_ORIGIN` at build time for the feed and sitemap when using a different hostname.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Motion and demo interactions
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Home replays the entrance on a fresh visit or reload. Internal navigation uses a shorter mark transition.
+- Cards grow from 60% to full size over 1.5s. Catalogue headers use a separate vertical transition.
+- The hero role changes every 2s and the featured project's workflow advances every 2.2s without automatically changing projects. Spotlight controls pause its steps and let visitors select another featured project.
+- Nonessential animation respects reduced-motion settings.
+- The sketchbook and contact demo use browser-local state, not live submissions. Sponsor slots do not initiate payments. The preview disallows search indexing.
