@@ -28,6 +28,8 @@ html:has(.photo-album[open]){overflow:hidden}
 .profile-slideshow .profile-photo-frame{position:relative;aspect-ratio:1;border-radius:18px}
 .pf-portrait-inner.profile-slideshow .profile-photo-frame{border-radius:inherit}
 .profile-slideshow img.profile-photo-alternate{position:absolute;inset:0;opacity:0;transform-origin:53% 31%;transition:opacity .48s ease}
+/* Aim the homepage crop at the subject rather than the center of the wide photo. */
+.homepage .profile-slideshow img.profile-photo-alternate{transform:scale(1.7);transform-origin:64% 10%}
 .profile-slideshow[data-active-photo="1"] img.profile-photo-alternate{opacity:1}
 .profile-slideshow-toggle{position:absolute;z-index:2;left:5px;bottom:5px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid #81818166;border-radius:50%;background:#171717ed;color:#eee;font-size:.7rem;cursor:pointer}
 .profile-slideshow-toggle[hidden]{display:none}
