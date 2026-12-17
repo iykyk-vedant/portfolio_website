@@ -11,10 +11,7 @@ HOME = ('Home', '''
         <h1>Vedant Gharat</h1><p>I’m a third-year IT student at VESIT, Mumbai. I build full-stack apps with Java, React and PostgreSQL and contribute to open source.</p></div>
     </div>
     <div class="inset lab-slot">
-      <header><span class="mark" aria-hidden="true">VG</span><div><h2>Build Lab <span class="slot-caption">Project space</span></h2>
-      <div class="lab-links"><a class="tag" href="/works/">Visit work</a><a class="tag" href="https://github.com/iykyk-vedant" aria-label="GitHub">GitHub</a><a class="tag" href="https://gerrit.wikimedia.org/r/q/owner:13719">Gerrit</a><a class="tag" href="https://www.mediawiki.org/w/index.php?title=User:Iyiyk-vedant">MediaWiki</a></div></div></header>
-      <p>At Electrolyte Solutions, I cut repair tag entry time by 75%, from 160 to 40 seconds.</p>
-      <div class="badges lab-products"><span>Recent projects:</span><a class="tag" href="/works/nivasa/">NIVASA</a><a class="tag" href="/works/openattend/">OpenAttend</a><a class="tag" href="/works/electrolyte-repair-tracker/">Repair Tracker</a></div>
+      <h2>Working silently</h2>
     </div>
   </article>
   <div class="hero-right">
