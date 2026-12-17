@@ -40,13 +40,20 @@ def about():
     bio=mark()+'''<h1>Vedant Gharat</h1><p class="pf-role">B.Tech IT <span>VESIT · Mumbai</span></p>
     <p>I’m a third-year student and full-stack developer. I like working on the bugs that only show up when people actually use a system.</p>
     <p>At Electrolyte Solutions, two operators could enter the same serial number at once. I fixed that race condition with WebSocket synchronization. In OpenAttend, I tackled a different kind of duplicate: a submission retried after a connection drops.</p>'''
+    # Official event marks: ETHGlobal Mumbai event page; VESIT Syrus 7.0 flyer;
+    # Elite Forums event artwork on Internshala; Smart India Hackathon official site.
     milestones=[
-        ('2nd','Hedera bounty · ETHGlobal Mumbai 2026'),
-        ('1st','Winning team · Syrus 7.0'),
-        ('1×','National-level hackathon finalist'),
-        ('2×','Smart India Hackathon internal round qualifier'),
+        ('2nd','Hedera bounty · ETHGlobal Mumbai 2026','ethglobal-mumbai'),
+        ('1st','Winning team · Syrus 7.0','syrus-7'),
+        ('1×','InnovaHack Chapter 1 · National-level finalist','innovahack'),
+        ('2×','Smart India Hackathon internal round qualifier','sih'),
     ]
-    stack=panel('section','pf-stack pf-milestones','<h2>Hackathon highlights</h2><div class="pf-marks">'+''.join(f'<p><b>{a}</b><span>{b}</span></p>' for a,b in milestones)+'</div>')
+    cards=''.join(
+        f'<p><span class="pf-event-logo pf-event-{logo}"><img src="/assets/hackathon-{logo}.png" alt="" decoding="async"></span>'
+        f'<span class="pf-mark-copy"><b>{rank}</b><span>{label}</span></span></p>'
+        for rank,label,logo in milestones
+    )
+    stack=panel('section','pf-stack pf-milestones','<h2>Hackathon highlights</h2><div class="pf-marks">'+cards+'</div>')
     exp=timeline('Experience &amp; leadership',[
         ('ES','Electrolyte Solutions','Full-stack developer intern','Oct 2025 – Apr 2026',
          'I built the tag entry, parts consumption and dispatch workflow for a shop-floor team handling 300+ entries a day. Tag entry fell from 160 to 40 seconds. I led code reviews and resolved merge conflicts for our three-person team, then deployed the app on the internal network with Nginx and HTTPS. <a href="/works/electrolyte-repair-tracker">View the repair tracker ↗</a>'),
