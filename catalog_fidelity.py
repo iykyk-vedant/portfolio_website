@@ -239,8 +239,12 @@ def case(i,w):
     elif i<8:paragraphs+=bodyp('The engineering question',desc)
     else:paragraphs+=bodyp('Design direction','The thumbnail above is an original interface sketch for this concept. It is a stand-in for a future project write-up, rather than a screenshot of a production deployment.')
     nxt='/works/'+slug(W[(i+1)%len(W)][0])
-    return ('<article class="cf-detail cf-case">'+crumb('Works','/works',title)+f'<header class="cf-detail-head"><h1>{esc(title)}</h1><p>{esc(desc)}</p></header>'+
-        f'<div class="cf-toolbar"><span class="cf-state"><i></i>{esc(status)}</span><div>{link}{share()}</div></div><div class="cf-cover">{project_art(i,title)}</div>'+tokens(tags.split('|'))+
+    brand = slug(title) == 'nivasa'
+    logo = '<img class="cf-nivasa-logo" src="/assets/nivasa-logo.webp" width="400" height="400" alt="">' if brand else ''
+    cover = ('<img class="cf-nivasa-banner" src="/assets/nivasa-cover.webp" width="1440" height="810" '
+             'alt="NIVASA cover with a gold roof mark and a city skyline" fetchpriority="high">') if brand else project_art(i,title)
+    return ('<article class="cf-detail cf-case">'+crumb('Works','/works',title)+f'<header class="cf-detail-head">{logo}<h1>{esc(title)}</h1><p>{esc(desc)}</p></header>'+
+        f'<div class="cf-toolbar"><span class="cf-state"><i></i>{esc(status)}</span><div>{link}{share()}</div></div><div class="cf-cover">{cover}</div>'+tokens(tags.split('|'))+
         '<div class="cf-prose">'+paragraphs+'</div><div class="cf-pager"><a href="/works">← All works</a><a href="'+nxt+'">Next project →</a></div></article>')
 def article(i,a):
     title,key,groups,body=a
