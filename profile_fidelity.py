@@ -88,8 +88,16 @@ def about():
          'I completed AWS Cloud Quest: Cloud Practitioner in June 2026.'),
     ], heading_id='education-training',
        extra=f'<div class="pf-education-proof"><a href="{cert_url}" aria-label="View AWS Cloud Quest certificate on LinkedIn">View certificate <span aria-hidden="true">↗</span></a></div>')
-    blocks=''.join(f'<i style="--v:{(i*17+i//7*5+i%13)%5}"></i>' for i in range(7*52))
-    cal=panel('section','pf-stack pf-activity','<h2>Contribution activity</h2><div class="pf-calendar" aria-hidden="true">'+blocks+'</div><p>Illustrative activity grid · <a href="'+GH+'">See my real activity on GitHub ↗</a></p>')
+    cal=panel('section','pf-stack pf-activity',
+        '<h2 id="contribution-activity">Contribution activity</h2>'
+        '<div data-github-activity><p><span data-github-status role="status">Loading GitHub activity…</span> · '
+        '<a href="'+GH+'">View GitHub profile ↗</a></p>'
+        '<div class="pf-github-chart" data-github-chart hidden>'
+        '<div class="pf-github-scroll" tabindex="0" aria-label="Scroll GitHub calendar">'
+        '<div class="pf-github-months" data-github-months aria-hidden="true"></div>'
+        '<div class="pf-calendar" data-github-grid role="img" aria-label="GitHub contribution calendar"></div>'
+        '</div><p class="pf-github-legend">Less <i style="--v:0"></i><i style="--v:1"></i><i style="--v:2"></i><i style="--v:3"></i><i style="--v:4"></i> More</p>'
+        '</div><noscript><p>Enable JavaScript to show live activity, or open the GitHub profile.</p></noscript></div>')
     career='<div class="pf-background">'+exp+edu+'<p class="pf-brand-note">Vercel, the Vercel design, Next.js and related marks, designs and logos are trademarks or registered trademarks of Vercel, Inc. or its affiliates in the US and other countries.</p></div>'
     return '<div class="pf pf-about"><div class="pf-bio-grid">'+panel('div','pf-portrait',portrait)+panel('section','pf-bio',bio)+'</div>'+skills()+stack+career+cal+ctas()+'</div>'
 SERV=[

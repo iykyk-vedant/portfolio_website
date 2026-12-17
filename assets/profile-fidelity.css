@@ -43,3 +43,13 @@
 .pf-background .pf-detail,.pf-background .pf-education-proof{padding-left:58px}
 .pf-background .pf-brand-note{grid-column:1/-1;color:#a5a5a5;font-size:10px;margin:0 5px;line-height:1.5}
 @media(max-width:760px){.pf-background{grid-template-columns:1fr;max-width:560px;gap:12px}.pf-background .pf-stack{padding:16px 12px}.pf-background .pf-timeline summary{gap:7px;grid-template-columns:44px minmax(0,1fr) minmax(48px,auto) 12px}.pf-background .pf-emblem{width:44px;height:40px}.pf-background .pf-detail,.pf-background .pf-education-proof{padding-left:51px}.pf-background .pf-timeline summary i{max-width:60px}}
+#contribution-activity{scroll-margin-top:88px}
+.pf-github-chart[hidden]{display:none}
+.pf-github-chart{margin-top:14px}
+.pf-github-scroll{overflow-x:auto;padding-bottom:5px}
+.pf-github-scroll:focus-visible{outline:2px solid #c7c7c7;outline-offset:3px}
+.pf-github-scroll .pf-calendar,.pf-github-months{min-width:510px;display:grid;gap:2px;grid-template-columns:repeat(var(--weeks,53),minmax(0,1fr))}
+.pf-github-months{margin-bottom:5px;color:#aaa;font-size:10px;min-height:15px}
+.pf-github-months span{grid-row:1;white-space:nowrap}
+.pf-github-legend{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.pf-github-legend i{width:10px;height:10px;border-radius:2px;background:hsl(155 28% calc(13% + var(--v)*10%))}
