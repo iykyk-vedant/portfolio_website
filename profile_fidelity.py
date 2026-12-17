@@ -1,5 +1,6 @@
 """Original, offline-friendly content and layouts for five portfolio routes."""
 from html import escape
+from photo_album import avatar_link
 from math import sin, cos, pi
 from contact_links import EMAIL, GERRIT, MAILTO, SOCIAL_LINKS, WIKIMEDIA_LINKS, render_contact_links
 
@@ -35,7 +36,7 @@ def timeline(title, rows):
         s+=f'<details><summary><b class="pf-emblem">{icon}</b><span><strong>{headline}</strong><small>{sub}</small></span><i>{when}</i><b class="pf-chevron" aria-hidden="true">⌄</b></summary><div class="pf-detail"><p>{body}</p></div></details>'
     return panel('section','pf-stack pf-timeline','<h2>'+title+'</h2>'+s)
 def about():
-    portrait='''<div class="pf-portrait-inner"><svg viewBox="0 0 320 320" role="img" aria-label="Original geometric monogram illustration for Vedant"><defs><linearGradient id="pf-gray" x2="1" y2="1"><stop stop-color="#45474a"/><stop offset="1" stop-color="#111"/></linearGradient><pattern id="pf-lines" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#777" opacity=".20"/></pattern></defs><rect width="320" height="320" fill="url(#pf-gray)"/><rect width="320" height="320" fill="url(#pf-lines)"/><circle cx="166" cy="152" r="115" fill="none" stroke="#858585" stroke-dasharray="2 8"/><path d="M47 88h46l39 115 40-115h44l-66 153h-36z" fill="#e1e1dd"/><path d="M188 142q21-38 62-19l-9 28q-24-12-38 9t0 36q9 7 21 4l7-17h-15l8-24h43l-22 61q-42 18-68-8-21-25 11-70z" fill="#949598"/><text x="18" y="300" fill="#ccc" font-size="10" letter-spacing="2" font-family="monospace">VG / MONOGRAM STUDY 01</text></svg></div>'''
+    portrait=avatar_link(320, 'pf-portrait-inner')
     bio=mark()+'''<h1>Vedant Gharat</h1><p class="pf-role">B.Tech IT <span>VESIT · Mumbai</span></p>
     <p>I’m a third-year student and full-stack developer. I like working on the bugs that only show up when people actually use a system.</p>
     <p>At Electrolyte Solutions, two operators could enter the same serial number at once. I fixed that race condition with WebSocket synchronization. In OpenAttend, I tackled a different kind of duplicate: a submission retried after a connection drops.</p>'''

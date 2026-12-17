@@ -5,6 +5,7 @@ import re
 import shutil
 import os
 from interiors import PAGES
+from photo_album import render_album
 from contact_links import MAILTO, WIKIMEDIA_LINKS, render_contact_links
 
 ROOT = Path(__file__).resolve().parent
@@ -149,6 +150,9 @@ def render(route,title,body):
                 for href,label in NAV)
     footer=''.join(f'<a href="{href}">{label}</a>' for href,label in NAV[1:]+[('/sponsor','Sponsor'),('/visitors','Visitors'),('/rss.xml','RSS Feed'),('/sitemap.xml','Sitemap')])
     title='Vedant Gharat | Software Portfolio' if route=='/' else f'{title} | Vedant Gharat'
+    has_album=route in ('/', '/about')
+    album_assets='<link rel="stylesheet" href="/assets/photo-album.css"><script src="/assets/photo-album.js" defer></script>' if has_album else ''
+    album=render_album() if has_album else ''
     body=re.sub(r'\s*<span aria-hidden="true">↗</span>', '', body)
     body=re.sub(r'(<(?:p|span) class="eyebrow">)\d{2} / ',r'\1',body)
     return f'''<!doctype html>
@@ -156,13 +160,13 @@ def render(route,title,body):
 <title>{escape(title)}</title><meta name="description" content="Vedant Gharat’s software projects, engineering notes, and open-source work.">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/motion.css?v=5"><link rel="stylesheet" href="/assets/home-fidelity.css?v=6"><script src="/assets/site.js" defer></script><script src="/assets/motion.js?v={7 if route=='/' else 6}" defer></script><script src="/assets/home-fidelity.js?v=5" defer></script>
 <link rel="stylesheet" href="/assets/catalog-fidelity.css?v=5"><link rel="stylesheet" href="/assets/profile-fidelity.css?v=5">
-<script src="/assets/catalog-fidelity.js?v=5" defer></script><script src="/assets/profile-fidelity.js?v=5" defer></script></head>
+<script src="/assets/catalog-fidelity.js?v=5" defer></script><script src="/assets/profile-fidelity.js?v=5" defer></script>{album_assets}</head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header class="topbar shell"><a class="brand" href="/" aria-label="Vedant Gharat home"><img src="/assets/mark.svg" width="28" height="28" alt=""></a>
 <button class="nav-toggle pill" aria-expanded="false" aria-controls="primary-nav" type="button">Menu</button>
 <ul class="nav" id="primary-nav" aria-label="Primary navigation">{nav}</ul>
 <a class="pill" href="/sponsor">Sponsor</a></header>
-<main id="content" class="shell {'homepage' if route=='/' else 'page-content'}">{body}</main>
+<main id="content" class="shell {'homepage' if route=='/' else 'page-content'}">{body}{album}</main>
 <footer class="footer shell"><div class="footer-top"><div class="footer-bio"><a class="brand" href="/" aria-label="Vedant Gharat home"><img src="/assets/mark.svg" width="28" height="28" alt=""></a><a class="pill social-main" href="/contact"><span class="social-avatar" aria-hidden="true">VG</span><span><strong>Vedant Gharat</strong><small>Software engineer</small></span><span class="tag">Connect</span></a></div><div class="footer-links"><nav aria-label="Explore"><span class="eyebrow">Explore</span>{footer}</nav><nav aria-label="Elsewhere"><span class="eyebrow">Elsewhere</span>{render_contact_links(icons=True)}{render_contact_links(WIKIMEDIA_LINKS, icons=True)}<a href="https://ethglobal.com/showcase/nivasa-byhq9">ETHGlobal</a><a href="{MAILTO}">Email</a></nav></div></div><div class="footer-base"><p>© Vedant Gharat · Mumbai, India</p><a href="#content" class="tag">Back to top</a></div></footer>
 </body></html>'''
 

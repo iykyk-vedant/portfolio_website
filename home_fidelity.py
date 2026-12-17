@@ -1,3 +1,4 @@
+from photo_album import avatar_link
 from contact_links import GERRIT, SOCIAL_LINKS, render_contact_links, social_icon
 
 HOME = ('Home', '''
@@ -5,7 +6,7 @@ HOME = ('Home', '''
 <section class="grid hero" aria-label="Introduction and featured work">
   <article class="card bio">
     <div class="bio-main">
-      <a href="/about" class="portrait-link" aria-label="About Vedant"><img src="/assets/profile-illustration.svg" width="136" height="136" alt=""></a>
+      ''' + avatar_link(136, 'portrait-link') + '''
       <div><div class="eyebrow role-slot"><span class="motion-narration">Software engineer</span><span aria-hidden="true" data-role-cycle>SOFTWARE ENGINEER.</span></div>
         <h1>Vedant Gharat</h1><p>I’m a third-year IT student at VESIT, Mumbai. I build full-stack apps with Java, React and PostgreSQL and contribute to open source.</p></div>
     </div>
@@ -24,7 +25,7 @@ HOME = ('Home', '''
 <nav class="social home-social" aria-label="Social profiles">
   <div class="social-side social-side-left">''' + render_contact_links((SOCIAL_LINKS[3], SOCIAL_LINKS[5], SOCIAL_LINKS[4]), "social-icon-pill", icons=True) + '''</div>
   <a href="''' + SOCIAL_LINKS[2][1] + '''" class="social-profile pill" aria-label="Connect with Vedant Gharat on X">
-    <img class="social-profile-avatar" src="/assets/profile-illustration.svg" width="40" height="40" alt="">
+    <span class="social-profile-avatar profile-photo-frame"><img src="/assets/vedant-avatar.webp" width="40" height="40" alt=""></span>
     <span class="social-profile-name"><strong>Vedant Gharat</strong><small>@VedantGharat13</small></span>
     <span class="social-profile-cta">Connect on ''' + social_icon("X") + '''</span>
   </a>
