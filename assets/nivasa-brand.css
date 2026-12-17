@@ -16,3 +16,11 @@
 @media (max-width: 600px) {
   .cf-nivasa-logo { width: 96px; height: 54px; margin-bottom: 10px; }
 }
+.spot-head .mark.spot-nivasa-logo {
+  flex-shrink: 0;
+  background: #fff url('/assets/nivasa-logo.webp') center / 121% auto no-repeat;
+  border-style: solid;
+  border-color: #ffffff45;
+  color: transparent;
+  font-size: 0;
+}

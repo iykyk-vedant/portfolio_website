@@ -120,7 +120,9 @@
     let timer=0, resumeHere=false;
     const draw = (manual=false,initial=false) => {
       const d=data[index]; wrap.dataset.slide=String(index); wrap.dataset.step=String(step);
-      title.textContent=d[1]; desc.textContent=d[2]; mark.textContent=d[0]; spot.setAttribute('href',d[7]);
+      title.textContent=d[1]; desc.textContent=d[2]; mark.textContent=d[0];
+      mark.classList.toggle('spot-nivasa-logo', d[7] === '/works/nivasa');
+      spot.setAttribute('href',d[7]);
       spot.setAttribute('aria-label','Explore '+d[1]+': '+d[2]);
       drawStage();
       caption.textContent='Project spotlight · '+d[6];

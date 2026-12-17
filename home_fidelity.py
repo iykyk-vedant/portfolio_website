@@ -18,7 +18,7 @@ HOME = ('Home', '''
     </div>
   </article>
   <div class="hero-right">
-    <a href="/works/nivasa" class="card spot linkcard"><div class="spot-head"><span class="mark" aria-hidden="true">NV</span><div><h2>NIVASA</h2><p>Real estate tokenization on Hedera</p></div></div><div class="spot-coords"><span>Document</span><span>Analyze</span><span>Verify</span></div><p class="spot-label">Project spotlight · ETHGlobal Mumbai 2026</p></a>
+    <a href="/works/nivasa" class="card spot linkcard"><div class="spot-head"><span class="mark spot-nivasa-logo" aria-hidden="true">NV</span><div><h2>NIVASA</h2><p>Real estate tokenization on Hedera</p></div></div><div class="spot-coords"><span>Document</span><span>Analyze</span><span>Verify</span></div><p class="spot-label">Project spotlight · ETHGlobal Mumbai 2026</p></a>
     <div class="duo"><a href="/about" class="card linkcard"><span class="cardstamp" aria-hidden="true">My Story</span><span class="eyebrow">Background</span><h2>About me</h2><span class="slot-arrow" aria-hidden="true">↗</span></a><a href="/works" class="card linkcard"><span class="cardstamp" aria-hidden="true">My Work</span><span class="eyebrow">Selected projects</span><h2>What I’ve built</h2><span class="slot-arrow" aria-hidden="true">↗</span></a></div>
   </div>
 </section>
