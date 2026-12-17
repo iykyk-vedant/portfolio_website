@@ -1,0 +1,73 @@
+name: Publish portfolio to ENS via IPNS
+
+'on':
+  push:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    # Refresh the IPNS record before its 48-hour validity ends.
+    - cron: '23 6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-ens-ipns
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master' && vars.ENS_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build and verify
+        env:
+          PORTFOLIO_ORIGIN: https://vedantgharat.eth.limo
+          PYTHONUTF8: '1'
+        run: |
+          python3 build.py
+          python3 verify.py
+      - name: Package public files
+        id: package
+        working-directory: dist
+        shell: bash
+        run: |
+          test -s index.html
+          archive="$RUNNER_TEMP/portfolio.car"
+          # Pack the children of dist, not a directory called dist.
+          cid="$(npx --yes ipfs-car@3.1.0 pack --output "$archive" ./*)"
+          [[ "$cid" =~ ^bafy[a-z2-7]+$ ]]
+          test -s "$archive"
+          printf 'cid=%s\n' "$cid" >> "$GITHUB_OUTPUT"
+      - name: Pin the build and update IPNS
+        env:
+          FILEBASE_IPFS_RPC_TOKEN: ${{ secrets.FILEBASE_IPFS_RPC_TOKEN }}
+          IPNS_KEY: ${{ vars.FILEBASE_IPNS_KEY }}
+          CID: ${{ steps.package.outputs.cid }}
+        shell: bash
+        run: |
+          : "${FILEBASE_IPFS_RPC_TOKEN:?Add the bucket-scoped Filebase IPFS RPC token}"
+          : "${IPNS_KEY:?Set FILEBASE_IPNS_KEY to the existing key name}"
+          [[ "$IPNS_KEY" =~ ^[a-zA-Z0-9_-]+$ ]] && [[ "$IPNS_KEY" != self ]] || {
+            echo 'Use a dedicated IPNS key name with letters, numbers, hyphens or underscores.' >&2
+            exit 1
+          }
+          api=https://rpc.filebase.io/api/v0
+          request=(curl --fail --silent --show-error --max-time 120 --request POST
+                   --header "Authorization: Bearer $FILEBASE_IPFS_RPC_TOKEN")
+          "${request[@]}" --form "file=@$RUNNER_TEMP/portfolio.car" \
+            "$api/dag/import?pin-roots=true" > /dev/null
+          # Confirm the new root can serve the homepage before switching the name.
+          "${request[@]}" "$api/cat?arg=/ipfs/$CID/index.html" --output "$RUNNER_TEMP/ipfs-index.html"
+          cmp dist/index.html "$RUNNER_TEMP/ipfs-index.html"
+          record="$("${request[@]}" "$api/name/publish?arg=/ipfs/$CID&key=$IPNS_KEY&validity=48h&ttl=5m")"
+          name="$(jq -er --arg path "/ipfs/$CID" 'select(.Value == $path) | .Name | strings' <<< "$record")"
+          [[ "$name" =~ ^[a-zA-Z0-9]+$ ]]
+          {
+            printf 'IPFS root: `%s`\n\n' "$CID"
+            printf 'IPNS name: `ipns://%s`\n' "$name"
+          } >> "$GITHUB_STEP_SUMMARY"
