@@ -11,7 +11,7 @@ HOME = ('Home', '''
     </div>
     <div class="inset lab-slot">
       <header><span class="mark" aria-hidden="true">VG</span><div><h2>Build Lab <span class="slot-caption">Project space</span></h2>
-      <div class="lab-links"><a class="tag" href="/works">Visit work</a><a class="tag" href="https://github.com/iykyk-vedant" aria-label="GitHub">GH</a><a class="tag" href="https://gerrit.wikimedia.org/r/dashboard/Iyiyk-vedant" aria-label="Gerrit">GR</a></div></div></header>
+      <div class="lab-links"><a class="tag" href="/works">Visit work</a><a class="tag" href="https://github.com/iykyk-vedant" aria-label="GitHub">GH</a><a class="tag" href="https://gerrit.wikimedia.org/r/dashboard/iyiyk-vedant">Gerrit</a><a class="tag" href="https://www.mediawiki.org/w/index.php?title=User:Iyiyk-vedant">MediaWiki</a></div></div></header>
       <p>Experiments in verification, distributed systems, and the tools that keep software running.</p>
       <div class="badges lab-products"><span>Recent projects:</span><a class="tag" href="/works/nivasa">NIVASA</a><a class="tag" href="/works/atomicbridge">AtomicBridge</a></div>
     </div>

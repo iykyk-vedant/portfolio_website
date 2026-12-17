@@ -5,7 +5,7 @@ import re
 import shutil
 import os
 from interiors import PAGES
-from contact_links import MAILTO, render_contact_links
+from contact_links import MAILTO, WIKIMEDIA_LINKS, render_contact_links
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
@@ -47,7 +47,7 @@ PAGES['/'] = ('Home', '''
    <p>I build tools people can use and maintain, from React interfaces to deployment workflows. I study Information Technology at VESIT in Mumbai.</p></div></div>
   <div class="inset"><header><span class="mark" aria-hidden="true">OSS</span><div><h2 style="font-size:1rem;margin:0">Open-source work</h2><span class="eyebrow" style="margin:0">Wikimedia · Gerrit · GitHub</span></div></header>
    <p>Two WDAudioLex patches merged: a privacy page and a language filter for the contributions page.</p>
-   <div class="badges"><a class="tag" href="https://gerrit.wikimedia.org/r/dashboard/Iyiyk-vedant">Gerrit reviews</a><a class="tag" href="/about">Engineering background</a></div></div>
+   <div class="badges"><a class="tag" href="https://gerrit.wikimedia.org/r/dashboard/iyiyk-vedant">Gerrit reviews</a><a class="tag" href="/about">Engineering background</a></div></div>
  </article>
  <div class="hero-right">
   <a href="/works/nivasa" class="card spot linkcard"><div class="spot-head"><span class="mark" aria-hidden="true">NV</span><div><h2>NIVASA</h2><p>Property-record verification on Hedera</p></div></div>
@@ -58,7 +58,7 @@ PAGES['/'] = ('Home', '''
 </section>
 <nav class="social" aria-label="Project and contributor links">
  <a class="pill" href="https://github.com/iykyk-vedant">GitHub</a>
- <a class="pill" href="https://gerrit.wikimedia.org/r/dashboard/Iyiyk-vedant">Wikimedia Gerrit</a>
+ <a class="pill" href="https://gerrit.wikimedia.org/r/dashboard/iyiyk-vedant">Wikimedia Gerrit</a>
  <a class="pill" href="https://ethglobal.com/showcase/nivasa-byhq9">ETHGlobal</a>
  <a class="pill" href="/works/atomicbridge">AtomicBridge</a>
  <a class="pill" href="/contact">Get in touch</a>
@@ -163,7 +163,7 @@ def render(route,title,body):
 <ul class="nav" id="primary-nav" aria-label="Primary navigation">{nav}</ul>
 <a class="pill" href="/sponsor">Sponsor</a></header>
 <main id="content" class="shell {'homepage' if route=='/' else 'page-content'}">{body}</main>
-<footer class="footer shell"><div class="footer-top"><div class="footer-bio"><a class="brand" href="/" aria-label="Vedant Gharat home"><img src="/assets/mark.svg" width="28" height="28" alt=""></a><a class="pill social-main" href="/contact"><span class="social-avatar" aria-hidden="true">VG</span><span><strong>Vedant Gharat</strong><small>Software engineer</small></span><span class="tag">Connect</span></a></div><div class="footer-links"><nav aria-label="Explore"><span class="eyebrow">Explore</span>{footer}</nav><nav aria-label="Elsewhere"><span class="eyebrow">Elsewhere</span>{render_contact_links()}<a href="https://gerrit.wikimedia.org/r/dashboard/Iyiyk-vedant">Gerrit</a><a href="https://ethglobal.com/showcase/nivasa-byhq9">ETHGlobal</a><a href="{MAILTO}">Email</a></nav></div></div><div class="footer-base"><p>© Vedant Gharat · Mumbai, India</p><a href="#content" class="tag">Back to top</a></div></footer>
+<footer class="footer shell"><div class="footer-top"><div class="footer-bio"><a class="brand" href="/" aria-label="Vedant Gharat home"><img src="/assets/mark.svg" width="28" height="28" alt=""></a><a class="pill social-main" href="/contact"><span class="social-avatar" aria-hidden="true">VG</span><span><strong>Vedant Gharat</strong><small>Software engineer</small></span><span class="tag">Connect</span></a></div><div class="footer-links"><nav aria-label="Explore"><span class="eyebrow">Explore</span>{footer}</nav><nav aria-label="Elsewhere"><span class="eyebrow">Elsewhere</span>{render_contact_links()}{render_contact_links(WIKIMEDIA_LINKS)}<a href="https://ethglobal.com/showcase/nivasa-byhq9">ETHGlobal</a><a href="{MAILTO}">Email</a></nav></div></div><div class="footer-base"><p>© Vedant Gharat · Mumbai, India</p><a href="#content" class="tag">Back to top</a></div></footer>
 </body></html>'''
 
 for route,(title,markup) in PAGES.items():

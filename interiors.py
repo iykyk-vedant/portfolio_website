@@ -3,7 +3,7 @@
 from html import escape
 
 GITHUB = 'https://github.com/iykyk-vedant'
-GERRIT = 'https://gerrit.wikimedia.org/r/dashboard/Iyiyk-vedant'
+GERRIT = 'https://gerrit.wikimedia.org/r/dashboard/iyiyk-vedant'
 NIVASA = 'https://ethglobal.com/showcase/nivasa-byhq9'
 ATOMIC = 'https://github.com/CMPN-CODECELL/Syrus7_Local_Claude'
 AWS = 'https://github.com/iykyk-vedant/AWS-AFH'

@@ -12,6 +12,10 @@ SOCIAL_LINKS = (
     ("Telegram", "https://t.me/edo_tensei_madara"),
 )
 
+GERRIT = "https://gerrit.wikimedia.org/r/dashboard/iyiyk-vedant"
+MEDIAWIKI = "https://www.mediawiki.org/w/index.php?title=User:Iyiyk-vedant"
+WIKIMEDIA_LINKS = (("Gerrit", GERRIT), ("MediaWiki", MEDIAWIKI))
+
 def render_contact_links(links=SOCIAL_LINKS, css_class=None):
     attr = f' class="{escape(css_class)}"' if css_class else ""
     return "".join(
