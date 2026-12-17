@@ -10,7 +10,7 @@ HOME = ('Home', '''
       <div><div class="eyebrow role-slot"><span class="motion-narration">Software engineer</span><span aria-hidden="true" data-role-cycle>SOFTWARE ENGINEER.</span></div>
         <h1>Vedant Gharat</h1><p>I’m a third-year IT student at VESIT, Mumbai. I build full-stack apps with Java, React and PostgreSQL and contribute to open source.</p></div>
     </div>
-    <div class="inset lab-slot">
+    <div class="inset lab-slot startup-teaser">
       <h2>Working silently</h2>
     </div>
   </article>
