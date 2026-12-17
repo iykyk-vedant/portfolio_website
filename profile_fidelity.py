@@ -30,11 +30,12 @@ def skills():
         group=chips(opts*2)
         rows.append(f'<div class="pf-skillrow"><b>{name}</b><div class="pf-mask"><div class="pf-track" style="--offset:-{i*3}s"><span>{group}</span><span aria-hidden="true">{group}</span></div></div></div>')
     return panel('section','pf-skills','<h2>Tools &amp; technologies</h2>'+''.join(rows))
-def timeline(title, rows):
+def timeline(title, rows, *, heading_id=None, extra=""):
     s=''
     for icon,headline,sub,when,body in rows:
         s+=f'<details><summary><b class="pf-emblem">{icon}</b><span><strong>{headline}</strong><small>{sub}</small></span><i>{when}</i><b class="pf-chevron" aria-hidden="true">⌄</b></summary><div class="pf-detail"><p>{body}</p></div></details>'
-    return panel('section','pf-stack pf-timeline','<h2>'+title+'</h2>'+s)
+    anchor=f' id="{heading_id}"' if heading_id else ''
+    return panel('section','pf-stack pf-timeline',f'<h2{anchor}>{title}</h2>'+s+extra)
 def about():
     portrait=avatar_link(320, 'pf-portrait-inner')
     bio=mark()+'''<h1>Vedant Gharat</h1><p class="pf-role">B.Tech IT <span>VESIT · Mumbai</span></p>
@@ -74,12 +75,16 @@ def about():
         ('CR','VESIT','Class representative','2 years',
          'I represented my class for two consecutive years, coordinated with faculty and helped organize a hands-on technology event for first-year students. I also led teams on several academic projects.'),
     ])
+    # Official college logo from the VESIT CodeCell site: /VESIT.png.
+    college_logo='<img class="pf-education-logo" src="/assets/vesit-education.png" alt="" width="220" height="325" decoding="async">'
+    cert_url='https://www.linkedin.com/in/vedant-gharat-b80390258/overlay/Certifications/1020361551/treasury/?profileId=ACoAAD9qg5ABU3r2Lw7Hw5Fgf9dCIhmvN4E9i-4'
     edu=timeline('Education &amp; training',[
-        ('IT','B.Tech in Information Technology','VESIT, Mumbai · CGPA: 8.82','Third year',
+        (college_logo,'B.Tech in Information Technology','VESIT, Mumbai · CGPA: 8.82','Third year',
          'Vivekanand Education Society Institute of Technology, Mumbai. My coursework and projects focus on data structures, object-oriented programming, concurrency and database design.'),
         ('AWS','AWS Cloud Quest: Cloud Practitioner','AWS Training &amp; Certification','June 2026',
          'I completed AWS Cloud Quest: Cloud Practitioner in June 2026.'),
-    ])
+    ], heading_id='education-training',
+       extra=f'<div class="pf-education-proof"><a href="{cert_url}" aria-label="View AWS Cloud Quest certificate on LinkedIn">View certificate <span aria-hidden="true">↗</span></a></div>')
     blocks=''.join(f'<i style="--v:{(i*17+i//7*5+i%13)%5}"></i>' for i in range(7*52))
     cal=panel('section','pf-stack pf-activity','<h2>Contribution activity</h2><div class="pf-calendar" aria-hidden="true">'+blocks+'</div><p>Illustrative activity grid · <a href="'+GH+'">See my real activity on GitHub ↗</a></p>')
     return '<div class="pf pf-about"><div class="pf-bio-grid">'+panel('div','pf-portrait',portrait)+panel('section','pf-bio',bio)+'</div>'+skills()+stack+exp+edu+cal+ctas()+'</div>'
