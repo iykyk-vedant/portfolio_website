@@ -7,7 +7,7 @@ GERRIT = 'https://gerrit.wikimedia.org/r/dashboard/Iyiyk-vedant'
 NIVASA = 'https://ethglobal.com/showcase/nivasa-byhq9'
 ATOMIC = 'https://github.com/CMPN-CODECELL/Syrus7_Local_Claude'
 AWS = 'https://github.com/iykyk-vedant/AWS-AFH'
-EMAIL = 'mailto:vedantgharat.047865@gmail.com'
+from contact_links import MAILTO as EMAIL
 
 
 def link(url, label):

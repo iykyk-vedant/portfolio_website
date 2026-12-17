@@ -1,3 +1,5 @@
+from contact_links import SOCIAL_LINKS, render_contact_links
+
 HOME = ('Home', '''
 <div class="status-wrap"><a class="status view-badge" href="/visitors"><span aria-hidden="true">◉</span> Visitor page <span aria-hidden="true">↗</span></a></div>
 <section class="grid hero" aria-label="Introduction and featured work">
@@ -19,14 +21,10 @@ HOME = ('Home', '''
     <div class="duo"><a href="/about" class="card linkcard"><span class="cardstamp" aria-hidden="true">My Story</span><span class="eyebrow">Background</span><h2>About me</h2><span class="slot-arrow" aria-hidden="true">↗</span></a><a href="/works" class="card linkcard"><span class="cardstamp" aria-hidden="true">My Work</span><span class="eyebrow">Selected projects</span><h2>What I’ve built</h2><span class="slot-arrow" aria-hidden="true">↗</span></a></div>
   </div>
 </section>
-<nav class="social home-social" aria-label="Project and contributor links">
-  <a class="pill" href="https://gerrit.wikimedia.org/r/dashboard/Iyiyk-vedant">◈ Wikimedia</a>
-  <a class="pill" href="/articles">≋ Notes</a>
-  <a class="pill" href="/collection">◇ Collections</a>
+<nav class="social home-social" aria-label="Social profiles">
+  ''' + render_contact_links(SOCIAL_LINKS[:3], "pill") + '''
   <a class="pill social-main" href="/contact"><span class="social-avatar" aria-hidden="true">VG</span><span><strong>Vedant Gharat</strong><small>Get in touch</small></span><span class="tag">Connect</span></a>
-  <a class="pill" href="https://ethglobal.com/showcase/nivasa-byhq9">◉ ETHGlobal</a>
-  <a class="pill" href="https://github.com/iykyk-vedant">⌘ GitHub</a>
-  <a class="pill" href="/works">▦ Work</a>
+  ''' + render_contact_links(SOCIAL_LINKS[3:], "pill") + '''
 </nav>
 <section class="grid primary-tiles" aria-label="Explore the portfolio">
   <a href="/service" class="card linkcard feature service"><span class="eyebrow">Frontend · APIs · Deployment</span><h2>Explore my services</h2><span class="slot-arrow" aria-hidden="true">↗</span></a>

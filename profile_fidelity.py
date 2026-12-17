@@ -1,11 +1,11 @@
 """Original, offline-friendly content and layouts for five portfolio routes."""
 from html import escape
 from math import sin, cos, pi
+from contact_links import EMAIL, MAILTO, render_contact_links
 
 E = escape
 GH = 'https://github.com/iykyk-vedant'
 WM = 'https://gerrit.wikimedia.org/r/dashboard/Iyiyk-vedant'
-EMAIL = 'vedantgharat.047865@gmail.com'
 RV = 'data-fidelity-reveal'
 def panel(tag, cls, body): return f'<{tag} class="pf-panel {cls}" {RV}>{body}</{tag}>'
 def mark(): return '<i class="pf-star" aria-hidden="true">✧</i>'
@@ -44,7 +44,7 @@ def service():
         panes+=f'<div class="pf-service-pane" data-pf-pane="{i}"{hidden}><h2>{name}</h2><p>{desc}</p><div class="pf-tags">{chips(tags.split(","))}</div><div class="pf-operated"><small>Field notes</small><strong>{context}</strong><p>Explore the project work and engineering decisions behind this practice.</p><a href="/works">Project shelf ↗</a></div></div>'
     return '<div class="pf pf-service">'+stats+'<div class="pf-service-grid">'+panel('div','pf-service-nav',nav)+'<section class="pf-service-right"><h1 '+RV+'><i>✷</i> My practice <i>✷</i></h1><div id="pf-service-panel" class="pf-panel pf-offering" '+RV+'>'+panes+'</div></section></div>'+ctas('/about','My background')+'</div>'
 def contact():
-    return f'''<div class="pf pf-contact"><div class="pf-contact-intro" {RV}><div class="pf-social"><a href="{GH}" class="pf-follow"><i>VG</i><span><strong>Vedant Gharat ✦</strong><small>@iykyk-vedant</small></span><b>GitHub ↗</b></a><a class="pf-mini" href="{WM}" aria-label="Wikimedia contributions">W</a></div><button class="pf-copy" type="button" data-pf-copy="{EMAIL}" aria-label="Copy email address">▣ &nbsp; {EMAIL} &nbsp; ↗</button><div class="pf-switch"><button type="button" data-pf-tab="message" aria-pressed="true">✉ &nbsp; Write a message</button><button type="button" data-pf-tab="meeting" aria-pressed="false">▦ &nbsp; Plan a meeting</button></div></div>
+    return f'''<div class="pf pf-contact"><div class="pf-contact-intro" {RV}><div class="pf-social"><a href="{GH}" class="pf-follow"><i>VG</i><span><strong>Vedant Gharat ✦</strong><small>@iykyk-vedant</small></span><b>GitHub ↗</b></a><a class="pf-mini" href="{WM}" aria-label="Wikimedia contributions">W</a></div><nav class="filters" aria-label="Social profiles">{render_contact_links(css_class="pill")}</nav><button class="pf-copy" type="button" data-pf-copy="{EMAIL}" aria-label="Copy email address">▣ &nbsp; {EMAIL} &nbsp; ↗</button><p><a class="pill" href="{MAILTO}">Send an email</a></p><div class="pf-switch"><button type="button" data-pf-tab="message" aria-pressed="true">✉ &nbsp; Write a message</button><button type="button" data-pf-tab="meeting" aria-pressed="false">▦ &nbsp; Plan a meeting</button></div></div>
     <section class="pf-panel pf-compose" {RV}>{mark()}<h1 id="pf-contact-title">Start a <em>conversation.</em></h1><form id="pf-draft" method="dialog"><label><span>Name</span><input required maxlength="70" placeholder="Name *" name="name" autocomplete="name"></label><label><span>Email</span><input type="email" required maxlength="160" placeholder="Email *" name="email" autocomplete="email"></label><label><span id="pf-sub-label">Subject</span><input name="subject" required maxlength="150" placeholder="Subject *"></label><label><span id="pf-note-label">Message</span><textarea name="message" required maxlength="1800" placeholder="Your message *"></textarea></label><button type="submit">↗ &nbsp; Preview my draft</button><small>Private draft only. Nothing is sent or booked.</small></form><div class="pf-preview" hidden><strong>Draft preview</strong><pre></pre><button type="button" id="pf-copy-draft">Copy this draft</button></div></section><div class="pf-status" role="status" aria-live="polite"></div></div>'''
 SUPPORT=[('₿','Bitcoin','BTC','SAMPLE · BTC'),('♦','Ethereum','ETH','SAMPLE · ETH'),('≋','Solana','SOL','SAMPLE · SOL'),('₹','UPI','UPI','SAMPLE · UPI'),('⌘','GitHub','Profile','iykyk-vedant'),('♧','Coffee break','Treat','SAMPLE · COFFEE')]
 def sponsor():

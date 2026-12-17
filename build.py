@@ -5,6 +5,7 @@ import re
 import shutil
 import os
 from interiors import PAGES
+from contact_links import MAILTO, render_contact_links
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
@@ -103,7 +104,7 @@ ids=iter(['frontend','backend','reliability','open-source'])
 PAGES['/service']=(title,re.sub(r'<article class="card">',lambda _:f'<article class="card" id="{next(ids)}">',body)+'</div>')
 
 title,body=PAGES['/contact']
-body=body.replace('</section>','<div class="contact-actions"><button class="pill" type="button" data-copy-email>Copy email</button><a class="pill" href="mailto:vedantgharat.047865@gmail.com">Send a message</a><span role="status" data-copy-status></span></div></section>',1)
+body=body.replace('</section>',f'<div class="contact-actions"><button class="pill" type="button" data-copy-email>Copy email</button><a class="pill" href="{MAILTO}">Send a message</a><span role="status" data-copy-status></span></div></section>',1)
 PAGES['/contact']=(title,body)
 title,body=PAGES['/visitors']
 body=body.replace('</section>','</section><form class="card guestbook" data-guestbook><h2>Leave a note</h2><p>This is a preview guestbook. Notes stay in this browser and are not sent to Vedant.</p><label for="visit-note">Your note</label><input id="visit-note" maxlength="140" required><button type="submit" class="pill">Save note</button><ul aria-live="polite"></ul></form>',1)
@@ -162,7 +163,7 @@ def render(route,title,body):
 <ul class="nav" id="primary-nav" aria-label="Primary navigation">{nav}</ul>
 <a class="pill" href="/sponsor">Sponsor</a></header>
 <main id="content" class="shell {'homepage' if route=='/' else 'page-content'}">{body}</main>
-<footer class="footer shell"><div class="footer-top"><div class="footer-bio"><a class="brand" href="/" aria-label="Vedant Gharat home"><img src="/assets/mark.svg" width="28" height="28" alt=""></a><a class="pill social-main" href="/contact"><span class="social-avatar" aria-hidden="true">VG</span><span><strong>Vedant Gharat</strong><small>Software engineer</small></span><span class="tag">Connect</span></a></div><div class="footer-links"><nav aria-label="Explore"><span class="eyebrow">Explore</span>{footer}</nav><nav aria-label="Elsewhere"><span class="eyebrow">Elsewhere</span><a href="https://github.com/iykyk-vedant">GitHub</a><a href="https://gerrit.wikimedia.org/r/dashboard/Iyiyk-vedant">Gerrit</a><a href="https://ethglobal.com/showcase/nivasa-byhq9">ETHGlobal</a><a href="/contact">Email</a></nav></div></div><div class="footer-base"><p>© Vedant Gharat · Mumbai, India</p><a href="#content" class="tag">Back to top</a></div></footer>
+<footer class="footer shell"><div class="footer-top"><div class="footer-bio"><a class="brand" href="/" aria-label="Vedant Gharat home"><img src="/assets/mark.svg" width="28" height="28" alt=""></a><a class="pill social-main" href="/contact"><span class="social-avatar" aria-hidden="true">VG</span><span><strong>Vedant Gharat</strong><small>Software engineer</small></span><span class="tag">Connect</span></a></div><div class="footer-links"><nav aria-label="Explore"><span class="eyebrow">Explore</span>{footer}</nav><nav aria-label="Elsewhere"><span class="eyebrow">Elsewhere</span>{render_contact_links()}<a href="https://gerrit.wikimedia.org/r/dashboard/Iyiyk-vedant">Gerrit</a><a href="https://ethglobal.com/showcase/nivasa-byhq9">ETHGlobal</a><a href="{MAILTO}">Email</a></nav></div></div><div class="footer-base"><p>© Vedant Gharat · Mumbai, India</p><a href="#content" class="tag">Back to top</a></div></footer>
 </body></html>'''
 
 for route,(title,markup) in PAGES.items():
