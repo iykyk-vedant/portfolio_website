@@ -164,7 +164,7 @@
 
   // Element-level entrances. No link interception; normal navigation, scroll restoration, text
   // selection, find-in-page, and focus still work even while an entrance is in flight.
-  const sel = ['.topbar','.status-wrap','.bio','.motion-spotlight','.duo>.linkcard','.social>.pill',
+  const sel = ['.topbar','.status-wrap','.bio','.motion-spotlight','.duo>.linkcard','.social>.pill','.home-social .social-icon-pill',
     '.homepage section:not(.hero)>.card','.pagehead','.filters','.skillstrip','.service-strip','.service-index',
     '.page-content .grid>.card','.reading>.eyebrow','.reading>h1','.reading>.byline','.reading>.case-art','.reading>p:not(.eyebrow,.byline)',
     '.page-content>.guestbook','.support-home>h2','.support-grid>.card','.support-cta','.cf-heading','.cf-tabs','.cf-decor','.cf-item','.cf-detail > *','[data-fidelity-reveal]','.footer'];

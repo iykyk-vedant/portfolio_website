@@ -1,4 +1,4 @@
-from contact_links import SOCIAL_LINKS, render_contact_links
+from contact_links import GERRIT, SOCIAL_LINKS, render_contact_links, social_icon
 
 HOME = ('Home', '''
 <div class="status-wrap"><a class="status view-badge" href="/visitors"><span aria-hidden="true">◉</span> Visitor page <span aria-hidden="true">↗</span></a></div>
@@ -22,9 +22,13 @@ HOME = ('Home', '''
   </div>
 </section>
 <nav class="social home-social" aria-label="Social profiles">
-  ''' + render_contact_links(SOCIAL_LINKS[:3], "pill") + '''
-  <a class="pill social-main" href="/contact"><span class="social-avatar" aria-hidden="true">VG</span><span><strong>Vedant Gharat</strong><small>Get in touch</small></span><span class="tag">Connect</span></a>
-  ''' + render_contact_links(SOCIAL_LINKS[3:], "pill") + '''
+  <div class="social-side social-side-left">''' + render_contact_links((SOCIAL_LINKS[3], SOCIAL_LINKS[5], SOCIAL_LINKS[4]), "social-icon-pill", icons=True) + '''</div>
+  <a href="''' + SOCIAL_LINKS[2][1] + '''" class="social-profile pill" aria-label="Connect with Vedant Gharat on X">
+    <img class="social-profile-avatar" src="/assets/profile-illustration.svg" width="40" height="40" alt="">
+    <span class="social-profile-name"><strong>Vedant Gharat</strong><small>@VedantGharat13</small></span>
+    <span class="social-profile-cta">Connect on ''' + social_icon("X") + '''</span>
+  </a>
+  <div class="social-side social-side-right">''' + render_contact_links((SOCIAL_LINKS[1], SOCIAL_LINKS[0], ("Gerrit", GERRIT)), "social-icon-pill", icons=True) + '''</div>
 </nav>
 <section class="grid primary-tiles" aria-label="Explore the portfolio">
   <a href="/service" class="card linkcard feature service"><span class="eyebrow">Frontend · APIs · Deployment</span><h2>Explore my services</h2><span class="slot-arrow" aria-hidden="true">↗</span></a>
