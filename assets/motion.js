@@ -74,7 +74,8 @@
   const spot = $('.hero .spot');
   if (spot) {
     const data = [
-      ['NV','NIVASA','Property-record verification on Hedera','Register','Match','Verify','ETHGlobal Mumbai','/works/nivasa'],
+      ['NV','NIVASA','Real estate tokenization on Hedera','Document','Analyze','Verify','ETHGlobal Mumbai 2026','/works/nivasa'],
+      ['OA','OpenAttend','Offline-first attendance with Spring Boot','Queue','Retry','Sync','Academic ERP','/works/openattend'],
       ['AB','AtomicBridge','Cross-border settlement with Hyperledger Fabric','Propose','Endorse','Settle','Syrus 7.0','/works/atomicbridge'],
       ['AW','Amaze on Work','Testing proposed incident fixes in isolated containers','Collect','Propose','Test','AWS Agents for Humans','https://github.com/iykyk-vedant/AWS-AFH']
     ];
@@ -85,7 +86,8 @@
     shape.setAttribute('viewBox','0 0 80 80'); shape.setAttribute('class','motion-scope'); shape.setAttribute('aria-hidden','true');shape.setAttribute('focusable','false');
     shape.innerHTML='<g fill="none" stroke="currentColor"><circle cx="40" cy="40" r="28" opacity=".25" stroke-dasharray="1 4"/><circle cx="40" cy="40" r="22" opacity=".3"/><path d="M9 40h10m42 0h10M40 9v10m0 42v10" opacity=".4"/><g class="motion-radar"><path d="M40 16a24 24 0 0 1 22 15" stroke-width="1.8"/><circle cx="64" cy="40" r="2" fill="currentColor" stroke="none"/></g><g class="motion-proof" stroke-width="1.2"><path class="motion-sigil"/></g></g>';
     const stages=[
-      ['Understand','Register','Anchor','Match','Verify','Inspect','Share','Document'],
+      ['Document','Analyze','Verify','Review','Approve','Tokenize','Issue','Track'],
+      ['Record','Queue','Reconnect','Retry','Identify','Check','Save','Sync'],
       ['Quote','Propose','Check','Endorse','Reserve','Settle','Reconcile','Record'],
       ['Collect','Inspect','Compare','Propose','Isolate','Test','Review','Summarize']
     ];
@@ -98,7 +100,7 @@
       });
       wrap.dataset.step=String(step-start);
     };
-    const sigils=['M31 32h17v17H31z M35 28h17v17 M35 40l3 3 7-7','M27 40h26m-5-5 5 5-5 5m-16-10-5 5 5 5','M28 33h24v15H28z M31 37l3 3-3 3m7 0h7'];
+    const sigils=['M31 32h17v17H31z M35 28h17v17 M35 40l3 3 7-7','M28 29h24v22H28z M28 35h24 M34 25v8 M46 25v8 M35 43l3 3 7-7','M27 40h26m-5-5 5 5-5 5m-16-10-5 5 5 5','M28 33h24v15H28z M31 37l3 3-3 3m7 0h7'];
     spot.prepend(shape);
     const controls = document.createElement('div');
     controls.className='motion-spot-ui';

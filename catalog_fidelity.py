@@ -10,14 +10,14 @@ AT = ['All','AI','Engineering','Design','Business','Mental Models','Psychology',
 def slug(t): return re.sub('[^a-z0-9]+','-',t.lower()).strip('-')
 # name, category, status, description, stack, written evidence/link, source type.
 W=[
-('NIVASA',0,'Prototype','A property record is only useful if someone else can verify it. NIVASA makes that verification the starting point.','Hedera|Verification|Web application','Built solo for ETHGlobal Mumbai, NIVASA received second place in the Hedera bounty.','https://ethglobal.com/showcase/nivasa-byhq9'),
-('OpenAttend',0,'Prototype','Attendance patterns, subject summaries and academic updates in one student-facing interface.','React|Attendance|Academic ERP','The subject cards separate the present attendance figure from the effect of missing another class. This helps a student make a decision without working through a spreadsheet.',''),
+('NIVASA',0,'Prototype','A real estate tokenization platform for India that connects property documents with investor rights.','Hedera|Asset Tokenization Studio|0G AI','I built NIVASA solo at ETHGlobal Mumbai 2026. It took second place in the Tokenize Anything with Hedera Studios bounty.','https://ethglobal.com/showcase/nivasa-byhq9'),
+('OpenAttend',0,'Academic ERP','An attendance system that keeps working when the network drops and avoids duplicate records when it reconnects.','Java|Spring Boot|React|PostgreSQL|Flyway|IndexedDB|Docker','I built role-based access controls and REST APIs in Spring Boot, with a React interface and PostgreSQL storage. Flyway migrations keep the schema consistent across deployments.','https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT'),
 ('AtomicBridge',1,'Prototype','A Go and Hyperledger Fabric prototype for cross-border payment settlement.','Go|Hyperledger Fabric|Fintech','Built at Syrus 7.0, the prototype connects the rupee and Singapore dollar sides of a transaction. Endorsement policies govern approvals, while private data collections restrict the visibility of payment details.','https://github.com/CMPN-CODECELL/Syrus7_Local_Claude'),
 ('Amaze on Work',1,'Prototype','An incident investigation workspace for collecting context and testing a proposed repair in isolation.','AWS|Docker|AgentCore','The team used the Strands Agents SDK and Amazon Bedrock AgentCore to organize incident context. Proposed fixes run in an isolated Docker container so a reviewer can inspect the change alongside its results.','https://github.com/iykyk-vedant/AWS-AFH'),
 ('VyaparE',1,'Prototype','A feasibility dashboard for local business ideas in rural and semi-urban areas.','Data engineering|Maps|Localization','The interface brings market, population and access indicators together for a local decision instead of comparing national averages.',''),
-('Electrolyte Repair Tracker',2,'Field project','A repair-floor workflow for tracking a unit from arrival through parts consumption to dispatch.','Next.js|PostgreSQL|Internal tools','The team mapped tag entry, parts usage and dispatch into separate screens. The software reduced the time needed for tag entry from 160 seconds to 40 seconds.',''),
+('Electrolyte Repair Tracker',2,'Internship','A shop-floor application that cut repair tag entry time by 75%, from 160 seconds to 40.','React|Node.js|Express|PostgreSQL|WebSockets|Nginx','During my full-stack internship at Electrolyte Solutions from October 2025 to April 2026, I built the workflow for tag entry, parts consumption and dispatch. The team processed 300+ entries per day and logged more than 20,000 in total.',''),
 ('WDAudioLex',3,'Merged','Two focused changes to Wikimedia’s WDAudioLex: a privacy page and a contributions language filter.','Wikimedia|Gerrit|Open source','Working through Gerrit kept each change self-contained. The privacy page explains information handling; the language filter makes an existing list easier to navigate.','https://gerrit.wikimedia.org/r/dashboard/iyiyk-vedant'),
-('Vercel CLI investigation',3,'Contribution','Investigating a Go build failure involving vendored dependencies in the Vercel CLI.','Go|CLI|Debugging','The proposed fix helped inform the maintainers’ eventual patch. The work was an investigation in an existing codebase, rather than a claim to have authored the final change.','https://github.com/vercel/vercel/pull/15837'),
+('Vercel CLI investigation',3,'Contribution','A Go build failed in the Vercel CLI when a project used vendored dependencies.','Go|Vercel CLI|Debugging','I investigated the failure reported in issue #12350 and proposed a fix in PR #15837. The maintainers used that work to shape their final patch.','https://github.com/vercel/vercel/pull/15837'),
 ]
 # Illustrative projects are visibly labelled in both the grid and the detail page.
 samples=[
@@ -45,7 +45,7 @@ for cat,name,desc,tag in samples:
 
 # Title, path, filter indices, editorial seed; sample entries are marked in the byline.
 A=[
-('Making repair tag entry four times faster','repair-workflow',[2,3,4],'One form sat at the front of every repair. Tag entry took 160 seconds, so saving a little time there mattered more than adding another dashboard. Splitting intake from consumption and dispatch brought that step down to 40 seconds.'),
+('Making repair tag entry four times faster','repair-workflow',[2,3,4],'At Electrolyte Solutions, each repair started with a tag. Entering one took 160 seconds. With the shop floor handling more than 300 entries a day, that first step was worth fixing. The new workflow cut it to 40 seconds.'),
 ('Two focused patches in Wikimedia Gerrit','wikimedia-review',[2,8],'A privacy page and a language filter made sense as two changes. The first clarified information handling. The second changed how people find contributions. Reviewers could assess one decision without having to take the other along with it.'),
 ('When do both sides of a payment settle?','atomic-settlement',[2,4,7],'AtomicBridge models a rupee payment and a Singapore dollar payment as two sides of one settlement. In Fabric, an endorsement policy answers who must approve the transaction; private data collections answer who can see the details. Those are different questions.'),
 ('The map is not the queue','map-and-queue',[2,5],'A tidy system diagram says where a message can go. A queue tells a less convenient story about where it is right now. Looking at both prevents a clean drawing from disguising a stalled request.'),
@@ -133,21 +133,21 @@ def project_art(i,name):
     base+=rect(134,72,372,218,'#101115')+txt(145,86,'◈   '+name.upper(),6,ink)+txt(495,86,'WORKSPACE   /   01',5,'#acacac','end')
     if i%3==0:
         base+=txt(319,129,name[:24],min(36,450/max(1,len(name))),ink,'middle',700,'Georgia, serif')
-        base+=txt(319,147,'A FIELD GUIDE  /  PROJECT OVERVIEW',5,'#b9b9b9','middle')+line(208,157,430,157,'#35383b')
+        base+=txt(319,147,'PROPERTY DOCUMENTS  /  INVESTOR RIGHTS' if i==0 else 'A FIELD GUIDE  /  PROJECT OVERVIEW',5,'#b9b9b9','middle')+line(208,157,430,157,'#35383b')
         for j in range(3):
-            x=156+j*111;base+=rect(x,176,104,91,'#202224',4)+txt(x+8,189,['INDEX / 01','RECORD / 02','STATUS / 03'][j],5,ink)
+            x=156+j*111;base+=rect(x,176,104,91,'#202224',4)+txt(x+8,189,(['PROPERTY','ISSUANCE','INVESTORS'] if i==0 else ['INDEX / 01','RECORD / 02','STATUS / 03'])[j],5,ink)
             for k in range(6):base+=rect(x+10+k*13,246-((i+j*9+k*7)%30),8,6+((i+j*9+k*7)%30),ink if k==j+2 else '#585d60',1)
     elif i%3==1:
         base+=rect(139,96,59,185,'#202127',4)
         for k in range(6):base+=rect(148,115+k*23,30+(k*5)%14,3,ink if k==1 else '#69696b',1)
-        base+=txt(209,121,name,17,'#eee')+txt(210,138,'SYSTEM OVERVIEW / CURRENT WINDOW',5,ink)
-        for k in range(3):base+=rect(209+k*96,150,87,34,'#242529',4)+txt(217+k*96,172,['64.8%','12 ms','03'][k],12,ink)
+        base+=txt(209,121,name,17,'#eee')+txt(210,138,'ATTENDANCE  /  OFFLINE SYNC' if i==1 else 'SYSTEM OVERVIEW / CURRENT WINDOW',5,ink)
+        for k in range(3):base+=rect(209+k*96,150,87,34,'#242529',4)+txt(217+k*96,172,(['Queue','Retry','Sync'] if i==1 else ['64.8%','12 ms','03'])[k],12,ink)
         for k in range(4):base+=line(212,204+k*18,492,204+k*18,'#313236')
         for k in range(30):base+=line(212+k*9,231+19*sin(k*.4+i),221+k*9,231+19*sin((k+1)*.4+i),ink,2)
     else:
-        base+=txt(152,123,name,23,'#eee')+txt(153,140,'TRANSACTION JOURNAL  /  EXPERIMENT',5,ink)
+        base+=txt(152,123,name,23,'#eee')+txt(153,140,'SHOP FLOOR  /  REPAIR WORKFLOW' if i==5 else 'TRANSACTION JOURNAL  /  EXPERIMENT',5,ink)
         for k in range(6):
-            y=154+k*20;base+=rect(149,y,343,16,'#202327' if k%2==0 else '#17191d',2)+txt(157,y+10,f'{k+1:02}  /   '+['prepare','endorse','verify','collect','settle','record'][k],6,'#ddd')+rect(443,y+5,38,7,ink,3)
+            y=154+k*20;base+=rect(149,y,343,16,'#202327' if k%2==0 else '#17191d',2)+txt(157,y+10,f'{k+1:02}  /   '+(['tag entry','serial check','repair','parts consumption','BOM check','dispatch'] if i==5 else ['prepare','endorse','verify','collect','settle','record'])[k],6,'#ddd')+rect(443,y+5,38,7,ink,3)
     base+=poly([(89,306),(551,306),(548,313),(537,316),(103,316),(91,313)],'#b2b2b2')+rect(284,306,72,4,'#6b6b6b',2)
     return svg(base)
 def editorial_art(i):
@@ -223,10 +223,19 @@ def case(i,w):
     title,cat,status,desc,tags,explain,url=w
     link='' if not url else '<a class="cf-action" href="'+esc(url)+'">'+('↗ Showcase' if 'ethglobal' in url else ('↗ Gerrit' if 'gerrit' in url else '⌘ Source'))+'</a>'
     paragraphs=bodyp('Project overview',explain)
-    if i==0: paragraphs+=bodyp('A verification-first view','For someone checking a property record, the useful result is whether the claim can be checked. The record and its verification outcome belong together in the interface; a separate block explorer should not be the only way to understand the result.')
+    if i==0:
+        paragraphs+=bodyp('From documents to issuance','I used 0G AI to help analyze property documentation. Hedera Asset Tokenization Studio (ATS) handled gated issuance, so the platform could restrict when tokenized assets were issued.')
+        paragraphs+=bodyp('Keeping the records connected','I designed the asset lifecycle so someone reviewing a property could trace its documentation, the assets issued against it and the associated investor rights.')
+    elif i==1:
+        paragraphs+=bodyp('When the connection drops','The browser queues attendance submissions in IndexedDB. Once the connection returns, OpenAttend retries the queued requests automatically, without asking the user to enter attendance again.')
+        paragraphs+=bodyp('When the same request arrives twice','A request can succeed on the server even if the browser never receives the response. I combined the fields that identify an attendance record into a natural key and used SHA-256 hashing to detect repeat submissions. The server can reject the duplicate instead of creating a second record.')
     elif i==2: paragraphs+=bodyp('Two legs, one outcome','The prototype models both sides of a payment-versus-payment exchange. Separating authorization from visibility keeps a participant’s ability to approve a transaction distinct from its ability to read sensitive information.')
     elif i==3: paragraphs+=bodyp('Evidence before execution','A suggested fix and the result of testing it are separate artifacts. Keeping both makes it possible to assess whether a repair addressed the original incident before accepting the change.')
-    elif i==5:paragraphs+=bodyp('Following one unit','A record begins at intake and is updated as parts are consumed and the unit moves toward dispatch. Shared identifiers help the next person see where the repair stands.')
+    elif i==5:
+        paragraphs+=bodyp('Two operators, one serial number','I fixed a race condition that let concurrent users enter the same serial number. WebSockets synchronized updates in real time, and PostgreSQL validation flagged parts that did not match the bill of materials before dispatch.')
+        paragraphs+=bodyp('From review to the shop floor','I coordinated Git reviews and resolved merge conflicts for a three-person team. I also deployed the application on the internal network behind an Nginx reverse proxy with HTTPS.')
+    elif i==7:
+        paragraphs+='<h2>Review the change</h2><p><a href="https://github.com/vercel/vercel/issues/12350">Issue #12350</a> describes the failure. <a href="https://github.com/vercel/vercel/pull/15837">PR #15837</a> shows my proposed change and the review discussion.</p>'
     elif i<8:paragraphs+=bodyp('The engineering question',desc)
     else:paragraphs+=bodyp('Design direction','The thumbnail above is an original interface sketch for this concept. It is a stand-in for a future project write-up, rather than a screenshot of a production deployment.')
     nxt='/works/'+slug(W[(i+1)%len(W)][0])
@@ -237,7 +246,7 @@ def article(i,a):
     title,key,groups,body=a
     if i<3:
         extra=[
-            ('Follow the unit, not the screen','Intake, consumption and dispatch have different owners. Giving each step its own screen made it possible to simplify intake without hiding information needed later in the repair.'),
+            ('A faster form still has to be correct','When two operators entered the same serial number, both entries could get through. I used WebSockets to synchronize their work in real time and added a check against the bill of materials so the team could catch a parts mismatch before dispatch.'),
             ('Give the reviewer a boundary','A language selector can be checked against the existing list. A privacy page can be checked against the project’s information practices. Combining them would not make either check easier.'),
             ('Separate permission from privacy','Endorsement determines which organizations must approve a transaction. A private data collection limits who receives particular data. Treating one as a replacement for the other leaves an important question unanswered.'),
         ][i]

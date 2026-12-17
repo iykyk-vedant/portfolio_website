@@ -12,7 +12,17 @@ def chips(items): return ''.join('<span>'+E(x)+'</span>' for x in items)
 def ctas(last='/works',lastlabel='Project shelf'):
     return '<div class="pf-ctas">'+''.join(f'<a href="{href}" class="pf-cta pf-cta-{i}" {RV}><i aria-hidden="true">{icon}</i><span>{label}</span><strong>{title}</strong><b aria-hidden="true">↗</b></a>' for i,(href,icon,label,title) in enumerate([(GH,'⌘','Elsewhere','My profile'),('/contact','✧','Have an idea?','Let’s build together.'),(last,'▤','Explore',lastlabel)]))+'</div>'
 
-SKILLS={'Languages':['Go','TypeScript','JavaScript','Python','SQL','Solidity'],'Frontend':['React','Next.js','Tailwind CSS','Shadcn UI','Context API'],'Backend':['Node.js','REST APIs','WebSockets','Go chaincode','Server routes'],'Databases':['PostgreSQL','Redis','Schema design','Data validation','SQL'],'Cloud / DevOps':['Docker','AWS','GitHub Actions','Nginx','Linux','LocalStack'],'AI tooling':['Bedrock AgentCore','Strands SDK','OCR','Incident context','Docker sandboxes'],'Architecture':['Distributed ledgers','Atomic settlement','Private data','Event-driven workflows'],'Open source':['Gerrit','Git','Phabricator','Code review','Documentation'],'Delivery':['Unit testing','CI/CD','LAN deployment','Test cases','Bug reports','Review notes']}
+SKILLS={
+    'Languages':['Java','JavaScript','TypeScript','SQL','Solidity','Go','Python'],
+    'Frontend':['React','Next.js','Vite','Tailwind CSS','Context API','IndexedDB'],
+    'Backend':['Spring Boot','Node.js','Express','REST APIs','WebSockets','Firebase Auth (Admin SDK)'],
+    'Data & cache':['PostgreSQL (Neon)','MySQL','Redis (Upstash)','Flyway','Schema design'],
+    'Blockchain':['Hedera ATS','Hyperledger Fabric','Hardhat','OpenZeppelin','Ethers.js','IPFS (Pinata)'],
+    'Cloud / DevOps':['AWS','Docker','Nginx','Vercel','Render','mkcert','Linux'],
+    'AI tooling':['0G AI','Amazon Bedrock AgentCore','Strands Agents SDK','OCR'],
+    'Open source':['Git','GitHub','Gerrit','Phabricator','Code review','Documentation'],
+    'Delivery':['Jenkins','GitHub Actions','Selenium','CI/CD','Unit testing','HTTPS'],
+}
 def skills():
     rows=[]
     for i,(name,opts) in enumerate(SKILLS.items()):
@@ -26,21 +36,52 @@ def timeline(title, rows):
     return panel('section','pf-stack pf-timeline','<h2>'+title+'</h2>'+s)
 def about():
     portrait='''<div class="pf-portrait-inner"><svg viewBox="0 0 320 320" role="img" aria-label="Original geometric monogram illustration for Vedant"><defs><linearGradient id="pf-gray" x2="1" y2="1"><stop stop-color="#45474a"/><stop offset="1" stop-color="#111"/></linearGradient><pattern id="pf-lines" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#777" opacity=".20"/></pattern></defs><rect width="320" height="320" fill="url(#pf-gray)"/><rect width="320" height="320" fill="url(#pf-lines)"/><circle cx="166" cy="152" r="115" fill="none" stroke="#858585" stroke-dasharray="2 8"/><path d="M47 88h46l39 115 40-115h44l-66 153h-36z" fill="#e1e1dd"/><path d="M188 142q21-38 62-19l-9 28q-24-12-38 9t0 36q9 7 21 4l7-17h-15l8-24h43l-22 61q-42 18-68-8-21-25 11-70z" fill="#949598"/><text x="18" y="300" fill="#ccc" font-size="10" letter-spacing="2" font-family="monospace">VG / MONOGRAM STUDY 01</text></svg></div>'''
-    bio=mark()+'''<h1>Vedant Gharat</h1><p class="pf-role">IT student <span>VESIT · Mumbai</span></p><p>Full-stack developer · Open-source contributor · Hackathon builder</p><p>I build tools for the people who’ll actually use them.</p><p>At Electrolyte Solutions, our repair-tracking app cut tag entry from 160 seconds to 40. On other days you’ll find me reviewing a patch, tracing a Go build failure, or testing whether two sides of a payment really settle together. The part I enjoy most is taking an idea all the way to a working system.</p>'''
-    stack=panel('section','pf-stack pf-milestones','<h2>Selected milestones</h2><div class="pf-marks">'+''.join(f'<p><b>{a}</b><span>{b}</span></p>' for a,b in [('02','Hedera bounty placement · ETHGlobal Mumbai'),('01','Winning team · Syrus 7.0'),('02','Merged WDAudioLex patches'),('03','Years into my B.Tech at VESIT')])+'</div>')
-    exp=timeline('Experience',[('ES','Electrolyte Solutions','Full-stack developer intern','Field work','Repair tracking with Next.js, PostgreSQL, WebSockets and a LAN deployment.'),('W','Wikimedia','Open-source contributor','Gerrit','Built a privacy page and added a language filter in WDAudioLex.'),('V','Vercel CLI','Open-source investigation','Go tooling','Traced a vendor-mode build issue and shared findings with the maintainers.'),('CR','VESIT community','Class representative','Student leadership','Coordinated updates and helped organize a hands-on onboarding event for new students.')])
-    edu=timeline('Education',[('IT','B.Tech · Information Technology','VESIT, Mumbai','Class of 2028','Studying software engineering, algorithms, databases and distributed systems.'),('H','Higher secondary education','Maharashtra','Completed','Studied the foundations that led me into engineering.')])
+    bio=mark()+'''<h1>Vedant Gharat</h1><p class="pf-role">B.Tech IT <span>VESIT · Mumbai</span></p>
+    <p>I’m a third-year student and full-stack developer. I like working on the bugs that only show up when people actually use a system.</p>
+    <p>At Electrolyte Solutions, two operators could enter the same serial number at once. I fixed that race condition with WebSocket synchronization. In OpenAttend, I tackled a different kind of duplicate: a submission retried after a connection drops.</p>'''
+    milestones=[
+        ('2nd','Hedera bounty · ETHGlobal Mumbai 2026'),
+        ('1st','Winning team · Syrus 7.0'),
+        ('1×','National-level hackathon finalist'),
+        ('2×','Smart India Hackathon internal round qualifier'),
+    ]
+    stack=panel('section','pf-stack pf-milestones','<h2>Hackathon highlights</h2><div class="pf-marks">'+''.join(f'<p><b>{a}</b><span>{b}</span></p>' for a,b in milestones)+'</div>')
+    exp=timeline('Experience &amp; leadership',[
+        ('ES','Electrolyte Solutions','Full-stack developer intern','Oct 2025 – Apr 2026',
+         'I built the tag entry, parts consumption and dispatch workflow for a shop-floor team handling 300+ entries a day. Tag entry fell from 160 to 40 seconds. I led code reviews and resolved merge conflicts for our three-person team, then deployed the app on the internal network with Nginx and HTTPS. <a href="/works/electrolyte-repair-tracker">View the repair tracker ↗</a>'),
+        ('W','Wikimedia','Open-source contributor','Gerrit',
+         'I contributed two merged patches to WDAudioLex: a privacy page and a language filter for the contributions page. <a href="/works/wdaudiolex">View the changes ↗</a>'),
+        ('V','Vercel CLI','Open-source contributor','PR #15837',
+         'I traced a Go build failure to vendored dependencies. My proposed fix helped shape the maintainers’ final patch for issue #12350. <a href="/works/vercel-cli-investigation">Read the case study ↗</a>'),
+        ('CR','VESIT','Class representative','2 years',
+         'I represented my class for two consecutive years, coordinated with faculty and helped organize a hands-on technology event for first-year students. I also led teams on several academic projects.'),
+    ])
+    edu=timeline('Education &amp; training',[
+        ('IT','B.Tech in Information Technology','VESIT, Mumbai · CGPA: 8.82','Third year',
+         'Vivekanand Education Society Institute of Technology, Mumbai. My coursework and projects focus on data structures, object-oriented programming, concurrency and database design.'),
+        ('AWS','AWS Cloud Quest: Cloud Practitioner','AWS Training &amp; Certification','June 2026',
+         'I completed AWS Cloud Quest: Cloud Practitioner in June 2026.'),
+    ])
     blocks=''.join(f'<i style="--v:{(i*17+i//7*5+i%13)%5}"></i>' for i in range(7*52))
     cal=panel('section','pf-stack pf-activity','<h2>Contribution activity</h2><div class="pf-calendar" aria-hidden="true">'+blocks+'</div><p>Illustrative activity grid · <a href="'+GH+'">See my real activity on GitHub ↗</a></p>')
     return '<div class="pf pf-about"><div class="pf-bio-grid">'+panel('div','pf-portrait',portrait)+panel('section','pf-bio',bio)+'</div>'+skills()+stack+exp+edu+cal+ctas()+'</div>'
-SERV=[('✦','AI workflows','Turn scattered incident context into a proposal that a reviewer can test.','Amazon Bedrock,Strands SDK,Agents,Docker,Incident context,Testing','Amaze on Work'),('⌘','Product engineering','Create full-stack workflows that carry a task from a form to a verified result.','Next.js,TypeScript,React,PostgreSQL,WebSockets','Repair tracker'),('◈','Interface design','Build readable forms, dashboards and responsive controls for real operating environments.','React,Components,Accessibility,Responsive UI,Validation','OpenAttend'),('☁','Cloud & infrastructure','Bring services online with reproducible steps, useful logs and a maintainable deployment.','AWS,Nginx,HTTPS,GitHub Actions,Docker','Deployment notebook'),('▦','Data & architecture','Model relationships, validate inputs and expose the data through predictable interfaces.','PostgreSQL,SQL,Schema design,APIs,Redis','Workflow data model'),('◇','Open-source collaboration','Ship small, reviewable changes to existing codebases, with a clear explanation of what was tested.','Git,Gerrit,Phabricator,Code review,Documentation','WDAudioLex'),('↗','Workflow improvements','Find the slowest step in a daily task, then make its improvement measurable.','OCR,Form design,Data entry,Validation,Benchmarks','Repair tracking'),('⬡','Web3 engineering','Explore how policy, signatures and independent checks change a transaction workflow.','Go,Hyperledger Fabric,Solidity,Endorsement,Settlement','AtomicBridge')]
+SERV=[
+    ('✦','AI workflows','Collect incident context and test proposed fixes in isolated containers.','Amazon Bedrock,Strands SDK,AgentCore,Docker','Amaze on Work','amaze-on-work'),
+    ('⌘','Product engineering','Build role-based APIs and keep database changes reproducible with migrations.','Java,Spring Boot,React,PostgreSQL,Flyway,Docker','OpenAttend','openattend'),
+    ('◈','Interface design','Keep attendance submissions in a local queue when a connection drops, then sync them on reconnect.','React,IndexedDB,Offline sync,REST APIs','OpenAttend','openattend'),
+    ('☁','Cloud & infrastructure','Deploy an internal web application behind an Nginx reverse proxy with HTTPS.','Nginx,HTTPS,LAN,Node.js','Electrolyte Repair Tracker','electrolyte-repair-tracker'),
+    ('▦','Data & architecture','Prevent duplicate attendance entries when a client retries the same request.','PostgreSQL,SHA-256,Idempotency,Spring Boot','OpenAttend','openattend'),
+    ('◇','Open-source collaboration','Keep patches focused so reviewers can verify one change at a time.','Git,Gerrit,Phabricator,Code review','WDAudioLex','wdaudiolex'),
+    ('↗','Workflow improvements','Catch mismatches between parts used and the bill of materials before dispatch.','PostgreSQL,Express,WebSockets,Validation','Electrolyte Repair Tracker','electrolyte-repair-tracker'),
+    ('⬡','Web3 engineering','Link property documents to gated asset issuance and investor records.','Hedera,Asset Tokenization Studio,0G AI','NIVASA','nivasa'),
+]
 def service():
-    stats=panel('section','pf-stats',''.join(f'<div><strong>{v}</strong><span>{l}</span></div>' for v,l in [('03','Years at VESIT'),('02','Wikimedia patches'),('08','Areas to explore')]))
+    stats=panel('section','pf-stats',''.join(f'<div><strong>{v}</strong><span>{l}</span></div>' for v,l in [('75%','Less tag entry time'),('02','Wikimedia patches'),('08','Areas to explore')]))
     nav=''.join(f'<button type="button" data-pf-service="{i}" aria-pressed="{str(i==0).lower()}" aria-controls="pf-service-panel"><i>{v[0]}</i>{v[1]}</button>' for i,v in enumerate(SERV))
     panes=''
-    for i,(_,name,desc,tags,context) in enumerate(SERV):
+    for i,(_,name,desc,tags,context,route) in enumerate(SERV):
         hidden='' if i==0 else ' hidden'
-        panes+=f'<div class="pf-service-pane" data-pf-pane="{i}"{hidden}><h2>{name}</h2><p>{desc}</p><div class="pf-tags">{chips(tags.split(","))}</div><div class="pf-operated"><small>Field notes</small><strong>{context}</strong><p>Explore the project work and engineering decisions behind this practice.</p><a href="/works">Project shelf ↗</a></div></div>'
+        panes+=f'<div class="pf-service-pane" data-pf-pane="{i}"{hidden}><h2>{name}</h2><p>{desc}</p><div class="pf-tags">{chips(tags.split(","))}</div><div class="pf-operated"><small>Field notes</small><strong>{context}</strong><a href="/works/{route}">View case study ↗</a></div></div>'
     return '<div class="pf pf-service">'+stats+'<div class="pf-service-grid">'+panel('div','pf-service-nav',nav)+'<section class="pf-service-right"><h1 '+RV+'><i>✷</i> My practice <i>✷</i></h1><div id="pf-service-panel" class="pf-panel pf-offering" '+RV+'>'+panes+'</div></section></div>'+ctas('/about','My background')+'</div>'
 def contact():
     return f'''<div class="pf pf-contact"><div class="pf-contact-intro" {RV}><div class="pf-social"><a href="{GH}" class="pf-follow"><i>VG</i><span><strong>Vedant Gharat ✦</strong><small>@iykyk-vedant</small></span><b>GitHub ↗</b></a><a class="pf-mini" href="{GERRIT}" aria-label="Wikimedia Gerrit contributions">W</a></div><nav class="contact-social" aria-label="Social profiles">{render_contact_links(SOCIAL_LINKS + WIKIMEDIA_LINKS, css_class="social-icon-pill", icons=True)}</nav><button class="pf-copy" type="button" data-pf-copy="{EMAIL}" aria-label="Copy email address">▣ &nbsp; {EMAIL} &nbsp; ↗</button><p><a class="pill" href="{MAILTO}">Send an email</a></p><div class="pf-switch"><button type="button" data-pf-tab="message" aria-pressed="true">✉ &nbsp; Write a message</button><button type="button" data-pf-tab="meeting" aria-pressed="false">▦ &nbsp; Plan a meeting</button></div></div>
