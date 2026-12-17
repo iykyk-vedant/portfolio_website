@@ -14,8 +14,9 @@ if (album) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof album.showModal !== 'function') return;
       event.preventDefault();
       opener = link;
-      show(0);
+      show(Number(link.closest("[data-profile-slideshow]")?.dataset.activePhoto) || 0);
       album.showModal();
+      syncSlideshow();
     });
   });
   album.querySelector('[data-photo-close]').addEventListener('click', () => album.close());
@@ -28,5 +29,40 @@ if (album) {
       show(index + (event.key === 'ArrowRight' ? 1 : -1));
     }
   });
-  album.addEventListener('close', () => opener?.focus());
+  album.addEventListener('close', () => {
+    opener?.focus();
+    syncSlideshow();
+  });
+
+  const slideshow = document.querySelector('[data-profile-slideshow]');
+  const toggle = slideshow.querySelector('[data-profile-toggle]');
+  const icon = toggle.querySelector('[data-profile-icon]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let isPlaying = !reducedMotion.matches;
+  let timer;
+
+  function syncSlideshow() {
+    clearTimeout(timer);
+    const label = isPlaying ? 'Pause profile slideshow' : 'Play profile slideshow';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    icon.textContent = isPlaying ? '❚❚' : '▶';
+    if (!isPlaying || document.hidden || album.open) return;
+    timer = setTimeout(() => {
+      slideshow.dataset.activePhoto = slideshow.dataset.activePhoto === '0' ? '1' : '0';
+      syncSlideshow();
+    }, 7000);
+  }
+
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    syncSlideshow();
+  });
+  reducedMotion.addEventListener('change', event => {
+    isPlaying = !event.matches;
+    syncSlideshow();
+  });
+  document.addEventListener('visibilitychange', syncSlideshow);
+  syncSlideshow();
 }

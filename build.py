@@ -151,7 +151,7 @@ def render(route,title,body):
     footer=''.join(f'<a href="{href}">{label}</a>' for href,label in NAV[1:]+[('/sponsor','Sponsor'),('/visitors','Visitors'),('/rss.xml','RSS Feed'),('/sitemap.xml','Sitemap')])
     title='Vedant Gharat | Software Portfolio' if route=='/' else f'{title} | Vedant Gharat'
     has_album=route in ('/', '/about')
-    album_assets='<link rel="stylesheet" href="/assets/photo-album.css"><script src="/assets/photo-album.js" defer></script>' if has_album else ''
+    album_assets='<link rel="stylesheet" href="/assets/photo-album.css?v=2"><script src="/assets/photo-album.js?v=2" defer></script>' if has_album else ''
     album=render_album() if has_album else ''
     body=re.sub(r'\s*<span aria-hidden="true">↗</span>', '', body)
     body=re.sub(r'(<(?:p|span) class="eyebrow">)\d{2} / ',r'\1',body)

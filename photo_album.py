@@ -3,11 +3,20 @@ WATERFRONT = "/assets/vedant-waterfront.webp"
 ETHGLOBAL = "/assets/vedant-ethglobal.webp"
 
 def avatar_link(size, style=""):
-    return f'''<a href="{WATERFRONT}" class="profile-photo-link {style}" data-photo-open
-    aria-label="Open Vedant’s photo album" aria-haspopup="dialog">
-    <span class="profile-photo-frame"><img src="{AVATAR}" width="{size}" height="{size}" alt="Vedant Gharat"></span>
-    <span class="profile-photo-badge" aria-hidden="true">2 photos</span>
-    </a>'''
+    return f'''<div class="profile-slideshow {style}" data-profile-slideshow data-active-photo="0">
+    <a href="{WATERFRONT}" class="profile-photo-link" data-photo-open
+      aria-label="Open Vedant’s photo album" aria-haspopup="dialog">
+      <span class="profile-photo-frame">
+        <img src="{AVATAR}" width="{size}" height="{size}" alt="Vedant Gharat">
+        <img class="profile-photo-alternate" src="{ETHGLOBAL}" width="{size}" height="{size}" alt="">
+      </span>
+      <span class="profile-photo-badge" aria-hidden="true">2 photos</span>
+    </a>
+    <button type="button" class="profile-slideshow-toggle" data-profile-toggle hidden
+      aria-label="Pause profile slideshow" title="Pause profile slideshow">
+      <span aria-hidden="true" data-profile-icon>❚❚</span>
+    </button>
+    </div>'''
 
 def render_album():
     return f'''<dialog class="photo-album" aria-labelledby="photo-album-title">
