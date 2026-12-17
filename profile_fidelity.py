@@ -48,12 +48,22 @@ def about():
         ('1×','InnovaHack Chapter 1 · National-level finalist','innovahack'),
         ('2×','Smart India Hackathon internal round qualifier','sih'),
     ]
-    cards=''.join(
-        f'<p><span class="pf-event-logo pf-event-{logo}"><img src="/assets/hackathon-{logo}.png" alt="" decoding="async"></span>'
-        f'<span class="pf-mark-copy"><b>{rank}</b><span>{label}</span></span></p>'
-        for rank,label,logo in milestones
-    )
-    stack=panel('section','pf-stack pf-milestones','<h2>Hackathon highlights</h2><div class="pf-marks">'+cards+'</div>')
+    posts={
+        'ethglobal-mumbai': ('ETHGlobal Mumbai', 'https://www.linkedin.com/posts/vedant-gharat-b80390258_ethglobal-ethglobalmumbai-hedera-ugcPost-7530704258317361152-3sgo/'),
+        'syrus-7': ('Syrus 7.0', 'https://www.linkedin.com/posts/prasadmahajan3000_we-won-syrus-70-organized-by-codecell-tinkerers-ugcPost-7525179984492044288-c5U8/'),
+        'innovahack': ('InnovaHack Chapter 1', 'https://www.linkedin.com/posts/prasadmahajan3000_my-team-and-i-reached-the-finals-of-innovahack-ugcPost-7492416185901367297-zvwv/'),
+    }
+    cards=[]
+    for rank,label,logo in milestones:
+        post=''
+        if logo in posts:
+            event,url=posts[logo]
+            post=f'<a class="pf-mark-post" href="{url}" aria-label="View LinkedIn post about {event}">View post <span aria-hidden="true">↗</span></a>'
+        cards.append(
+            f'<p><span class="pf-event-logo pf-event-{logo}"><img src="/assets/hackathon-{logo}.png" alt="" decoding="async"></span>'
+            f'<span class="pf-mark-copy"><b>{rank}</b><span>{label}</span>{post}</span></p>'
+        )
+    stack=panel('section','pf-stack pf-milestones','<h2 id="hackathon-highlights">Hackathon highlights</h2><div class="pf-marks">'+''.join(cards)+'</div>')
     exp=timeline('Experience &amp; leadership',[
         ('ES','Electrolyte Solutions','Full-stack developer intern','Oct 2025 – Apr 2026',
          'I built the tag entry, parts consumption and dispatch workflow for a shop-floor team handling 300+ entries a day. Tag entry fell from 160 to 40 seconds. I led code reviews and resolved merge conflicts for our three-person team, then deployed the app on the internal network with Nginx and HTTPS. <a href="/works/electrolyte-repair-tracker">View the repair tracker ↗</a>'),
