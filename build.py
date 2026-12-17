@@ -161,7 +161,7 @@ def render(route,title,body):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="Vedant Gharat’s software projects, engineering notes, and open-source work.">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/motion.css?v=5"><link rel="stylesheet" href="/assets/home-fidelity.css?v={8 if route=='/' else 6}"><script src="/assets/site.js" defer></script><script src="/assets/motion.js?v={8 if route=='/' else 6}" defer></script><script src="/assets/home-fidelity.js?v=5" defer></script>
-<link rel="stylesheet" href="/assets/catalog-fidelity.css?v=5"><link rel="stylesheet" href="/assets/profile-fidelity.css?v={8 if route=='/about' else 5}">
+<link rel="stylesheet" href="/assets/catalog-fidelity.css?v=5"><link rel="stylesheet" href="/assets/profile-fidelity.css?v={9 if route=='/about' else 5}">
 <script src="/assets/catalog-fidelity.js?v=5" defer></script><script src="/assets/profile-fidelity.js?v=5" defer></script>{album_assets}{project_css}</head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header class="topbar shell"><a class="brand" href="/" aria-label="Vedant Gharat home"><img src="/assets/mark.svg" width="28" height="28" alt=""></a>

@@ -65,29 +65,33 @@ def about():
             f'<span class="pf-mark-copy"><b>{rank}</b><span>{label}</span>{post}</span></p>'
         )
     stack=panel('section','pf-stack pf-milestones','<h2 id="hackathon-highlights">Hackathon highlights</h2><div class="pf-marks">'+''.join(cards)+'</div>')
-    exp=timeline('Experience &amp; leadership',[
-        ('ES','Electrolyte Solutions','Full-stack developer intern','Oct 2025 – Apr 2026',
-         'I built the tag entry, parts consumption and dispatch workflow for a shop-floor team handling 300+ entries a day. Tag entry fell from 160 to 40 seconds. I led code reviews and resolved merge conflicts for our three-person team, then deployed the app on the internal network with Nginx and HTTPS. <a href="/works/electrolyte-repair-tracker">View the repair tracker ↗</a>'),
-        ('W','Wikimedia','Open-source contributor','Gerrit',
-         'I contributed two merged patches to WDAudioLex: a privacy page and a language filter for the contributions page. <a href="/works/wdaudiolex">View the changes ↗</a>'),
-        ('V','Vercel CLI','Open-source contributor','PR #15837',
-         'I traced a Go build failure to vendored dependencies. My proposed fix helped shape the maintainers’ final patch for issue #12350. <a href="/works/vercel-cli-investigation">Read the case study ↗</a>'),
-        ('CR','VESIT','Class representative','2 years',
-         'I represented my class for two consecutive years, coordinated with faculty and helped organize a hands-on technology event for first-year students. I also led teams on several academic projects.'),
-    ])
-    # Official college logo from the VESIT CodeCell site: /VESIT.png.
     college_logo='<img class="pf-education-logo" src="/assets/vesit-education.png" alt="" width="220" height="325" decoding="async">'
+    # Marks from the company LinkedIn page, Wikimedia Commons, Vercel Geist, and AWS on Credly.
+    def org_logo(name, asset):
+        return f'<img class="pf-org-logo pf-org-{name}" src="/assets/{asset}" alt="" decoding="async">'
+    exp=timeline('Experience &amp; leadership',[
+        (org_logo('electrolyte','about-electrolyte.jpg'),'Electrolyte Solutions','Full-stack developer intern · Navi Mumbai','Oct 2025 – Apr 2026',
+         'I built the tag entry, parts consumption and dispatch workflow for a shop-floor team handling 300+ entries a day. Tag entry fell from 160 to 40 seconds. I led code reviews and resolved merge conflicts for our three-person team, then deployed the app on the internal network with Nginx and HTTPS. <a href="/works/electrolyte-repair-tracker">View the repair tracker ↗</a> · <a href="https://www.linkedin.com/in/vedant-gharat-b80390258/">LinkedIn profile ↗</a>'),
+        (org_logo('wikimedia','about-wikimedia.svg'),'Wikimedia','Open-source contributor','Gerrit',
+         'I contributed two merged patches to WDAudioLex: a privacy page and a language filter for the contributions page. <a href="/works/wdaudiolex">View the changes ↗</a>'),
+        (org_logo('vercel','about-vercel.svg'),'Vercel CLI','Open-source contributor','PR #15837',
+         'I traced a Go build failure to vendored dependencies. My proposed fix helped shape the maintainers’ final patch for issue #12350. <a href="/works/vercel-cli-investigation">Read the case study ↗</a>'),
+        (college_logo,'VESIT','Class representative','2 years',
+         'I represented my class for two consecutive years, coordinated with faculty and helped organize a hands-on technology event for first-year students. I also led teams on several academic projects.'),
+    ], heading_id='experience-leadership')
+    # Official college logo from the VESIT CodeCell site: /VESIT.png.
     cert_url='https://www.linkedin.com/in/vedant-gharat-b80390258/overlay/Certifications/1020361551/treasury/?profileId=ACoAAD9qg5ABU3r2Lw7Hw5Fgf9dCIhmvN4E9i-4'
     edu=timeline('Education &amp; training',[
         (college_logo,'B.Tech in Information Technology','VESIT, Mumbai · CGPA: 8.82','Third year',
          'Vivekanand Education Society Institute of Technology, Mumbai. My coursework and projects focus on data structures, object-oriented programming, concurrency and database design.'),
-        ('AWS','AWS Cloud Quest: Cloud Practitioner','AWS Training &amp; Certification','June 2026',
+        (org_logo('aws','about-cloudquest.png'),'AWS Cloud Quest: Cloud Practitioner','AWS Training &amp; Certification','June 2026',
          'I completed AWS Cloud Quest: Cloud Practitioner in June 2026.'),
     ], heading_id='education-training',
        extra=f'<div class="pf-education-proof"><a href="{cert_url}" aria-label="View AWS Cloud Quest certificate on LinkedIn">View certificate <span aria-hidden="true">↗</span></a></div>')
     blocks=''.join(f'<i style="--v:{(i*17+i//7*5+i%13)%5}"></i>' for i in range(7*52))
     cal=panel('section','pf-stack pf-activity','<h2>Contribution activity</h2><div class="pf-calendar" aria-hidden="true">'+blocks+'</div><p>Illustrative activity grid · <a href="'+GH+'">See my real activity on GitHub ↗</a></p>')
-    return '<div class="pf pf-about"><div class="pf-bio-grid">'+panel('div','pf-portrait',portrait)+panel('section','pf-bio',bio)+'</div>'+skills()+stack+exp+edu+cal+ctas()+'</div>'
+    career='<div class="pf-background">'+exp+edu+'<p class="pf-brand-note">Vercel, the Vercel design, Next.js and related marks, designs and logos are trademarks or registered trademarks of Vercel, Inc. or its affiliates in the US and other countries.</p></div>'
+    return '<div class="pf pf-about"><div class="pf-bio-grid">'+panel('div','pf-portrait',portrait)+panel('section','pf-bio',bio)+'</div>'+skills()+stack+career+cal+ctas()+'</div>'
 SERV=[
     ('✦','AI workflows','Collect incident context and test proposed fixes in isolated containers.','Amazon Bedrock,Strands SDK,AgentCore,Docker','Amaze on Work','amaze-on-work'),
     ('⌘','Product engineering','Build role-based APIs and keep database changes reproducible with migrations.','Java,Spring Boot,React,PostgreSQL,Flyway,Docker','OpenAttend','openattend'),
