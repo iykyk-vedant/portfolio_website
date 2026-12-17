@@ -12,9 +12,9 @@ HOME = ('Home', '''
     </div>
     <div class="inset lab-slot">
       <header><span class="mark" aria-hidden="true">VG</span><div><h2>Build Lab <span class="slot-caption">Project space</span></h2>
-      <div class="lab-links"><a class="tag" href="/works">Visit work</a><a class="tag" href="https://github.com/iykyk-vedant" aria-label="GitHub">GH</a><a class="tag" href="https://gerrit.wikimedia.org/r/dashboard/iyiyk-vedant">Gerrit</a><a class="tag" href="https://www.mediawiki.org/w/index.php?title=User:Iyiyk-vedant">MediaWiki</a></div></div></header>
+      <div class="lab-links"><a class="tag" href="/works/">Visit work</a><a class="tag" href="https://github.com/iykyk-vedant" aria-label="GitHub">GitHub</a><a class="tag" href="https://gerrit.wikimedia.org/r/q/owner:13719">Gerrit</a><a class="tag" href="https://www.mediawiki.org/w/index.php?title=User:Iyiyk-vedant">MediaWiki</a></div></div></header>
       <p>At Electrolyte Solutions, I cut repair tag entry time by 75%, from 160 to 40 seconds.</p>
-      <div class="badges lab-products"><span>Recent projects:</span><a class="tag" href="/works/nivasa">NIVASA</a><a class="tag" href="/works/openattend">OpenAttend</a><a class="tag" href="/works/electrolyte-repair-tracker">Repair Tracker</a></div>
+      <div class="badges lab-products"><span>Recent projects:</span><a class="tag" href="/works/nivasa/">NIVASA</a><a class="tag" href="/works/openattend/">OpenAttend</a><a class="tag" href="/works/electrolyte-repair-tracker/">Repair Tracker</a></div>
     </div>
   </article>
   <div class="hero-right">

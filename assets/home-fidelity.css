@@ -46,3 +46,4 @@
   .home-social .social-icon-pill{width:38px;height:38px;padding:4px}
 }
 @media(prefers-reduced-motion:reduce){.social-icon-pill{transition:none}}
+.lab-slot .tag{display:inline-flex;align-items:center;min-height:32px;padding-inline:.62rem}.lab-slot .tag:focus-visible{outline:2px solid #e0e0e0;outline-offset:2px}
