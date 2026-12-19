@@ -153,6 +153,7 @@ def render(route,title,body):
     has_album=route in ('/', '/about')
     album_assets='<link rel="stylesheet" href="/assets/photo-album.css?v=3"><script src="/assets/photo-album.js?v=2" defer></script>' if has_album else ''
     album=render_album() if has_album else ''
+    meeting_assets = '<link rel="stylesheet" href="/assets/meeting-picker.css?v=1"><script src="/assets/meeting-picker.js?v=1" defer></script>' if route == '/contact' else ''
     showcase_version = {'/': 2, '/works/nivasa': 4, '/works/amaze-on-work': 5, '/works/vyapare': 7, '/works/atomicbridge': 8, '/works/corridorflow': 9, '/works/astitva': 10}.get(route)
     project_css = f'<link rel="stylesheet" href="/assets/nivasa-brand.css?v={showcase_version}">' if showcase_version else ''
 
@@ -163,7 +164,7 @@ def render(route,title,body):
 <title>{escape(title)}</title><meta name="description" content="Vedant Gharat’s software projects, engineering notes, and open-source work.">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/motion.css?v=5"><link rel="stylesheet" href="/assets/home-fidelity.css?v={9 if route=='/' else 6}"><script src="/assets/site.js" defer></script><script src="/assets/motion.js?v={8 if route=='/' else 6}" defer></script><script src="/assets/home-fidelity.js?v=5" defer></script>
 <link rel="stylesheet" href="/assets/catalog-fidelity.css?v=5"><link rel="stylesheet" href="/assets/profile-fidelity.css?v={10 if route=='/about' else 5}">
-<script src="/assets/catalog-fidelity.js?v=5" defer></script><script src="/assets/profile-fidelity.js?v=5" defer></script>{album_assets}{project_css}{'<script src="/assets/github-activity.js" defer></script>' if route=='/about' else ''}</head>
+<script src="/assets/catalog-fidelity.js?v=5" defer></script><script src="/assets/profile-fidelity.js?v={6 if route=='/contact' else 5}" defer></script>{album_assets}{project_css}{meeting_assets}{'<script src="/assets/github-activity.js" defer></script>' if route=='/about' else ''}</head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header class="topbar shell"><a class="brand" href="/" aria-label="Vedant Gharat home"><img src="/assets/mark.svg" width="28" height="28" alt=""></a>
 <button class="nav-toggle pill" aria-expanded="false" aria-controls="primary-nav" type="button">Menu</button>

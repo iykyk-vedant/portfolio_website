@@ -16,17 +16,9 @@
   }));
   const draft=one('#pf-draft');
   if(draft){
-    const head=one('#pf-contact-title'),preview=one('.pf-preview'),sub=draft.elements.subject,body=draft.elements.message;
-    let mode='message',buffers={message:['',''],meeting:['','']};
-    all('[data-pf-tab]').forEach(b=>b.onclick=()=>{
-      const next=b.dataset.pfTab;if(next===mode)return;buffers[mode]=[sub.value,body.value];mode=next;
-      all('[data-pf-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-      const meeting=mode==='meeting';head.replaceChildren(document.createTextNode(meeting?'Plan a ':'Start a '));let em=document.createElement('em');em.textContent=meeting?'meeting.':'conversation.';head.append(em);
-      one('#pf-sub-label').textContent=meeting?'Preferred time and timezone':'Subject';sub.placeholder=meeting?'Preferred time + timezone *':'Subject *';one('#pf-note-label').textContent=meeting?'Meeting agenda':'Message';body.placeholder=meeting?'What would you like to discuss? *':'Your message *';
-      [sub.value,body.value]=buffers[mode];preview.hidden=true;
-    });
+    const preview=one('.pf-preview');
     draft.addEventListener('input',()=>preview.hidden=true);
-    draft.onsubmit=e=>{e.preventDefault();if(!draft.reportValidity())return;const f=new FormData(draft);one('pre',preview).textContent=[mode==='meeting'?'Meeting request draft':'Message draft','From: '+f.get('name')+' <'+f.get('email')+'>',(mode==='meeting'?'Preferred time: ':'Subject: ')+f.get('subject'),'',f.get('message')].join('\n');preview.hidden=false;say('Draft ready. Nothing was sent.');};
+    draft.onsubmit=e=>{e.preventDefault();if(!draft.reportValidity())return;const f=new FormData(draft);one('pre',preview).textContent=['Message draft','From: '+f.get('name')+' <'+f.get('email')+'>','Subject: '+f.get('subject'),'',f.get('message')].join('\n');preview.hidden=false;say('Draft ready. Nothing was sent.');};
     one('#pf-copy-draft').onclick=()=>copy(one('pre',preview).textContent);
   }
   all('[data-pf-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
