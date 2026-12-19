@@ -153,7 +153,7 @@ def render(route,title,body):
     has_album=route in ('/', '/about')
     album_assets='<link rel="stylesheet" href="/assets/photo-album.css?v=3"><script src="/assets/photo-album.js?v=2" defer></script>' if has_album else ''
     album=render_album() if has_album else ''
-    showcase_version = {'/': 2, '/works/nivasa': 4, '/works/amaze-on-work': 5, '/works/vyapare': 7, '/works/atomicbridge': 8, '/works/corridorflow': 9}.get(route)
+    showcase_version = {'/': 2, '/works/nivasa': 4, '/works/amaze-on-work': 5, '/works/vyapare': 7, '/works/atomicbridge': 8, '/works/corridorflow': 9, '/works/astitva': 10}.get(route)
     project_css = f'<link rel="stylesheet" href="/assets/nivasa-brand.css?v={showcase_version}">' if showcase_version else ''
 
     body=re.sub(r'\s*<span aria-hidden="true">↗</span>', '', body)

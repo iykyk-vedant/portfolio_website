@@ -164,3 +164,23 @@
 .corridor-cover img{display:block;width:100%;max-height:145px;aspect-ratio:2.1;object-fit:contain;background:#fff;border-radius:9px}
 .corridor-case .nv-film-note a{display:inline-block;white-space:nowrap}
 @media(max-width:700px){.corridor-cover{grid-column:1/-1}}
+
+/* Astitva's green and cream artwork anchors the shared case-study layout. */
+.ast-case{--nv-gold:#b5e4bd;--nv-border:#405344;--nv-muted:#c3cec1;--nv-card:#202b23}
+.ast-case .nv-meta{background:linear-gradient(150deg,#2b3b2d,var(--nv-card))}
+.ast-case .nv-chips span{border-color:#516c56;color:#e6f4e7}
+.ast-case .nv-actions .nv-primary{color:#17321f}
+.ast-case .nv-actions .nv-primary:hover{background:#d3f0d8;border-color:#d3f0d8}
+.ast-case .nv-actions .cf-action{background:#263229;border-color:#516c56}
+.ast-case .nv-actions .cf-action:hover{background:#304535;border-color:#9dc7a4}
+.ast-cover img{display:block;width:100%;max-height:150px;object-fit:contain;background:#fbf5e8;border-radius:9px}
+.ast-case .ast-downloads,.ast-case .nv-boundary strong{font-weight:700;color:#ccecd1}
+.ast-case .ast-intro{max-width:73ch;margin:0 0 14px;color:var(--nv-muted);line-height:1.65}
+.ast-install{margin:12px 0;padding:13px 16px;background:#141d17;border:1px solid var(--nv-border);border-radius:12px;overflow:auto;color:#e3f5e5}
+.ast-case .ast-sdk-links{margin:0 0 16px}
+.ast-case #ast-sdk-title{overflow-wrap:anywhere}
+.ast-diagram{margin:0}
+.ast-diagram img{display:block;width:100%;height:auto;background:#f6f5f0;border:1px solid var(--nv-border);border-radius:14px}
+.ast-diagram figcaption{margin-top:9px;color:var(--nv-muted);font-size:.86rem}
+.ast-diagram figcaption a{display:inline-block;color:var(--nv-gold);text-underline-offset:3px}
+@media(max-width:700px){.ast-cover{grid-column:1/-1}}

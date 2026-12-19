@@ -5,6 +5,7 @@ from amaze_showcase import showcase as amaze_showcase
 from atomicbridge_showcase import showcase as atomicbridge_showcase
 from vyapare_showcase import showcase as vyapare_showcase
 from corridorflow_showcase import showcase as corridorflow_showcase
+from astitva_showcase import showcase as astitva_showcase
 from math import cos, sin, pi
 import re
 import textwrap
@@ -137,6 +138,8 @@ STUDY_ART_SEEDS = {
 }
 def project_art(i,name):
     i = STUDY_ART_SEEDS.get(name, i)
+    if name == 'Astitva':
+        return '<svg viewBox="0 0 480 270" aria-hidden="true"><rect width="480" height="270" fill="#faf3e4"/><image href="/assets/astitva-cover.webp" x="48" y="7" width="384" height="256"/></svg>'
     if name == 'CorridorFlow':
         return '<svg viewBox="0 0 480 270" aria-hidden="true"><rect width="480" height="270" fill="#fff"/><image href="/assets/corridorflow-cover.webp" x="20" y="61" width="440" height="148"/></svg>'
     # An original laptop study housing a distinct miniature interface for each case.
@@ -235,6 +238,8 @@ def share(): return '<button type="button" class="cf-action" data-cf-share aria-
 def bodyp(h,p):return '<h2>'+esc(h)+'</h2><p>'+esc(p)+'</p>'
 def case(i,w):
     title,cat,status,desc,tags,explain,url=w
+    if title == 'Astitva':
+        return astitva_showcase(crumb('Works', '/works', title), share())
     if title == 'CorridorFlow':
         return corridorflow_showcase(crumb('Works', '/works', title), share())
     if i == 0:
@@ -284,6 +289,7 @@ def article(i,a):
       '<div class="cf-toolbar"><div class="cf-author"><b>VG</b><span>Vedant Gharat<small>Dec 2026 · 1 min read · '+label+'</small></span></div>'+share()+'</div>'+
       '<div class="cf-cover">'+editorial_art(i)+'</div>'+tokens([AT[g] for g in groups])+f'<div class="cf-prose"><p>{esc(body)}</p>'+bodyp(*extra)+'</div><div class="cf-pager"><a href="/articles">← All articles</a><a href="/articles/'+nxt+'">Next article →</a></div></article>')
 W.append(('CorridorFlow',0,'Prototype','A cross-border trade workflow from proposal and approval to PayPal Sandbox funding and test-ledger settlement.','PayPal Sandbox|Hyperledger Fabric|React','A PayPal AI Hackathon prototype.','https://github.com/iykyk-vedant/Paypal-Hackathon'))
+W.append(('Astitva',0,'Published SDK','A Solana registry for property evidence, placement records, and distribution receipts, with a published TypeScript SDK.','Solana|Anchor|Rust|TypeScript','Dev3pack Global Hackathon project.','https://github.com/iykyk-vedant/Astitva-Solana_RWA_Protocal'))
 works=''; articles=''
 for i,w in enumerate(W):
     route='/works/'+slug(w[0]);PAGES[route]=(w[0],case(i,w))
