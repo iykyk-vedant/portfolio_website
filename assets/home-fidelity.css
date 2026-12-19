@@ -63,3 +63,22 @@
   font-weight:550;
   letter-spacing:-.035em;
 }
+
+/* Original monochrome illustrations for the two homepage feature cards. */
+.homepage .primary-tiles .feature{
+  min-height:0;
+  padding:clamp(14px,2vw,23px);
+  gap:.45rem;
+}
+.homepage .primary-tiles .feature::before{display:none}
+.feature-cover{
+  display:block;
+  width:100%;
+  height:auto;
+  margin-bottom:clamp(5px,1vw,12px);
+  aspect-ratio:3.6;
+  object-fit:contain;
+  background:radial-gradient(ellipse at 50% 52%,#202020,#171717 70%);
+  border-radius:14px;
+}
+.homepage .primary-tiles .feature h2{margin:0}

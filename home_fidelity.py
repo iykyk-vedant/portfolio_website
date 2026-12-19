@@ -29,8 +29,8 @@ HOME = ('Home', '''
   <div class="social-side social-side-right">''' + render_contact_links((SOCIAL_LINKS[1], SOCIAL_LINKS[0], ("Gerrit", GERRIT)), "social-icon-pill", icons=True) + '''</div>
 </nav>
 <section class="grid primary-tiles" aria-label="Explore the portfolio">
-  <a href="/service" class="card linkcard feature service"><span class="eyebrow">Frontend · APIs · Deployment</span><h2>Explore my services</h2><span class="slot-arrow" aria-hidden="true">↗</span></a>
-  <a href="/articles" class="card linkcard feature writing"><span class="eyebrow">Engineering notes and ideas</span><h2>Explore my articles</h2><span class="slot-arrow" aria-hidden="true">↗</span></a>
+  <a href="/service" class="card linkcard feature service"><img class="feature-cover" src="/assets/cover-services.svg" width="720" height="200" alt="" loading="lazy" decoding="async"><span class="eyebrow">Frontend · APIs · Deployment</span><h2>Explore my services</h2><span class="slot-arrow" aria-hidden="true">↗</span></a>
+  <a href="/articles" class="card linkcard feature writing"><img class="feature-cover" src="/assets/cover-articles.svg" width="720" height="200" alt="" loading="lazy" decoding="async"><span class="eyebrow">Engineering notes and ideas</span><h2>Explore my articles</h2><span class="slot-arrow" aria-hidden="true">↗</span></a>
 </section>
 <section class="grid more second-tiles" aria-label="Collection and contact">
   <a href="/collection" class="card linkcard feature collection-art"><span class="eyebrow">A shelf of useful things</span><h2>Collection worth exploring</h2><span class="slot-arrow" aria-hidden="true">↗</span></a>
