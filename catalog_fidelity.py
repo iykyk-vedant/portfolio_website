@@ -26,14 +26,6 @@ W=[
 ]
 # Illustrative projects are visibly labelled in both the grid and the detail page.
 samples=[
-(1,'Signal Atlas','Tracing a service request across a cluster.','Observability'),
-(1,'Parcel Lens','Visualizing a package graph one dependency at a time.','Dependencies'),
-(1,'Relay Desk','Following a queue from first receipt to final delivery.','Messaging'),
-(1,'Packet Loom','Making the order of network events visible as a woven timeline.','Networks'),
-(1,'Delta Notebook','A two-column notebook for inspecting schema changes.','Databases'),
-(1,'Interval','Showing what happens between scheduled jobs.','Scheduling'),
-(1,'Frame Budget','Comparing the cost of a frame before and after an interface change.','Performance'),
-(1,'Trace Orchard','Grouping related test failures into readable branches.','Testing'),
 (2,'Shift Ledger','A handoff notebook for the next workshop shift.','Operations'),
 (2,'Night Desk','A compact dashboard for a small support team.','Support'),
 (3,'Glyph Table','An index for comparing icon shapes at small sizes.','Icons'),
@@ -129,7 +121,22 @@ def ring(x,y,rx,ry,stroke,sw=1):return f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry
 def poly(pts,fill,stroke='none',sw=1):return '<polygon points="'+' '.join(f'{x:.1f},{y:.1f}' for x,y in pts)+f'" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
 def gradients(uid,top,bottom):
     return f'<defs><linearGradient id="{uid}" x2="0%" y2="100%"><stop stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient></defs>'
+# Preserve existing study illustrations when the project order changes.
+STUDY_ART_SEEDS = {
+    'Shift Ledger': 16,
+    'Night Desk': 17,
+    'Glyph Table': 18,
+    'Changelog Press': 19,
+    'Patch Window': 20,
+    'Port Notes': 21,
+    'Monsoon Index': 22,
+    'Northline': 23,
+    'Paper Circuit': 24,
+    'Echo Chamber': 25,
+    'Soft Signal': 26,
+}
 def project_art(i,name):
+    i = STUDY_ART_SEEDS.get(name, i)
     if name == 'CorridorFlow':
         return '<svg viewBox="0 0 480 270" aria-hidden="true"><rect width="480" height="270" fill="#fff"/><image href="/assets/corridorflow-cover.webp" x="20" y="61" width="440" height="148"/></svg>'
     # An original laptop study housing a distinct miniature interface for each case.
