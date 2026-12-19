@@ -136,3 +136,17 @@
 .vy-gallery a{background:#24352a}
 .vy-gallery img{aspect-ratio:4/5;object-fit:contain;object-position:center;padding:10px}
 @media(max-width:700px){.vy-gallery figure{display:grid;grid-template-columns:minmax(100px,.85fr) minmax(0,1fr)}}
+
+/* AtomicBridge showcase accent follows the demo's original artwork. */
+.ab-case{--nv-gold:#d1beff;--nv-border:#473d58;--nv-muted:#c9c1d5;--nv-card:#231f2d}
+.ab-case .nv-hero h1{font-size:clamp(2.65rem,6.5vw,5rem)}
+.ab-case .nv-meta{background:linear-gradient(150deg,#2e2540,var(--nv-card))}
+.ab-case .nv-chips span{border-color:#645479;color:#eee6fb}
+.ab-case .nv-actions .nv-primary{color:#271944}
+.ab-case .nv-actions .nv-primary:hover{background:#e5d8ff;border-color:#e5d8ff}
+.ab-case .nv-actions .cf-action{background:#2b2437;border-color:#645479}
+.ab-case .nv-actions .cf-action:hover{background:#392f4a;border-color:#b59bd2}
+.ab-case .nv-boundary strong{color:var(--nv-gold)}
+.ab-cover img{display:block;width:100%;height:auto;border-radius:9px}
+.ab-case .nv-film-note a{display:inline-block;white-space:nowrap}
+@media(max-width:700px){.ab-cover{grid-column:1/-1}.ab-cover img{max-height:185px;object-fit:contain}}

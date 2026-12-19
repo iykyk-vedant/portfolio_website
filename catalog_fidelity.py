@@ -2,6 +2,7 @@
 from html import escape as esc
 from nivasa_showcase import showcase
 from amaze_showcase import showcase as amaze_showcase
+from atomicbridge_showcase import showcase as atomicbridge_showcase
 from vyapare_showcase import showcase as vyapare_showcase
 from math import cos, sin, pi
 import re
@@ -226,6 +227,8 @@ def case(i,w):
     title,cat,status,desc,tags,explain,url=w
     if i == 0:
         return showcase(crumb('Works', '/works', title), share())
+    if i == 2:
+        return atomicbridge_showcase(crumb('Works', '/works', title), share())
     if i == 3:
         return amaze_showcase(crumb('Works', '/works', title), share())
     if i == 4:
@@ -235,7 +238,6 @@ def case(i,w):
     if i==1:
         paragraphs+=bodyp('When the connection drops','The browser queues attendance submissions in IndexedDB. Once the connection returns, OpenAttend retries the queued requests automatically, without asking the user to enter attendance again.')
         paragraphs+=bodyp('When the same request arrives twice','A request can succeed on the server even if the browser never receives the response. I combined the fields that identify an attendance record into a natural key and used SHA-256 hashing to detect repeat submissions. The server can reject the duplicate instead of creating a second record.')
-    elif i==2: paragraphs+=bodyp('Two legs, one outcome','The prototype models both sides of a payment-versus-payment exchange. Separating authorization from visibility keeps a participant’s ability to approve a transaction distinct from its ability to read sensitive information.')
     elif i==5:
         paragraphs+=bodyp('Two operators, one serial number','I fixed a race condition that let concurrent users enter the same serial number. WebSockets synchronized updates in real time, and PostgreSQL validation flagged parts that did not match the bill of materials before dispatch.')
         paragraphs+=bodyp('From review to the shop floor','I coordinated Git reviews and resolved merge conflicts for a three-person team. I also deployed the application on the internal network behind an Nginx reverse proxy with HTTPS.')
