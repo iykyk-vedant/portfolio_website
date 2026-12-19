@@ -4,6 +4,7 @@ from nivasa_showcase import showcase
 from amaze_showcase import showcase as amaze_showcase
 from atomicbridge_showcase import showcase as atomicbridge_showcase
 from vyapare_showcase import showcase as vyapare_showcase
+from corridorflow_showcase import showcase as corridorflow_showcase
 from math import cos, sin, pi
 import re
 import textwrap
@@ -129,6 +130,8 @@ def poly(pts,fill,stroke='none',sw=1):return '<polygon points="'+' '.join(f'{x:.
 def gradients(uid,top,bottom):
     return f'<defs><linearGradient id="{uid}" x2="0%" y2="100%"><stop stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient></defs>'
 def project_art(i,name):
+    if name == 'CorridorFlow':
+        return '<svg viewBox="0 0 480 270" aria-hidden="true"><rect width="480" height="270" fill="#fff"/><image href="/assets/corridorflow-cover.webp" x="20" y="61" width="440" height="148"/></svg>'
     # An original laptop study housing a distinct miniature interface for each case.
     ink=['#9dada1','#b5a9d5','#67c8bc','#c9b07a','#a4accf','#d4aca2'][i%6]
     id=f'work-shade-{i}'; base=gradients(id,'#e2e1df','#131313')+rect(0,0,640,360,f'url(#{id})')
@@ -225,6 +228,8 @@ def share(): return '<button type="button" class="cf-action" data-cf-share aria-
 def bodyp(h,p):return '<h2>'+esc(h)+'</h2><p>'+esc(p)+'</p>'
 def case(i,w):
     title,cat,status,desc,tags,explain,url=w
+    if title == 'CorridorFlow':
+        return corridorflow_showcase(crumb('Works', '/works', title), share())
     if i == 0:
         return showcase(crumb('Works', '/works', title), share())
     if i == 2:
@@ -271,6 +276,7 @@ def article(i,a):
     return ('<article class="cf-detail cf-article">'+crumb('Articles','/articles',title)+f'<header class="cf-detail-head"><h1>{esc(title)}</h1></header>'+
       '<div class="cf-toolbar"><div class="cf-author"><b>VG</b><span>Vedant Gharat<small>Dec 2026 · 1 min read · '+label+'</small></span></div>'+share()+'</div>'+
       '<div class="cf-cover">'+editorial_art(i)+'</div>'+tokens([AT[g] for g in groups])+f'<div class="cf-prose"><p>{esc(body)}</p>'+bodyp(*extra)+'</div><div class="cf-pager"><a href="/articles">← All articles</a><a href="/articles/'+nxt+'">Next article →</a></div></article>')
+W.append(('CorridorFlow',0,'Prototype','A cross-border trade workflow from proposal and approval to PayPal Sandbox funding and test-ledger settlement.','PayPal Sandbox|Hyperledger Fabric|React','A PayPal AI Hackathon prototype.','https://github.com/iykyk-vedant/Paypal-Hackathon'))
 works=''; articles=''
 for i,w in enumerate(W):
     route='/works/'+slug(w[0]);PAGES[route]=(w[0],case(i,w))

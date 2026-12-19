@@ -150,3 +150,17 @@
 .ab-cover img{display:block;width:100%;height:auto;border-radius:9px}
 .ab-case .nv-film-note a{display:inline-block;white-space:nowrap}
 @media(max-width:700px){.ab-cover{grid-column:1/-1}.ab-cover img{max-height:185px;object-fit:contain}}
+
+/* CorridorFlow's palette comes from the original submission branding. */
+.corridor-case{--nv-gold:#8de5bf;--nv-border:#35483f;--nv-muted:#bdcbc4;--nv-card:#1a2521}
+.corridor-case .nv-hero h1{font-size:clamp(2.65rem,6.5vw,4.9rem)}
+.corridor-case .nv-meta{background:linear-gradient(150deg,#24382f,var(--nv-card))}
+.corridor-case .nv-chips span{border-color:#486957;color:#e1f5e9}
+.corridor-case .nv-actions .nv-primary{color:#10281b}
+.corridor-case .nv-actions .nv-primary:hover{background:#b5f1d4;border-color:#b5f1d4}
+.corridor-case .nv-actions .cf-action{background:#202c26;border-color:#486957}
+.corridor-case .nv-actions .cf-action:hover{background:#2c4135;border-color:#83b59b}
+.corridor-case .nv-boundary strong{color:var(--nv-gold)}
+.corridor-cover img{display:block;width:100%;max-height:145px;aspect-ratio:2.1;object-fit:contain;background:#fff;border-radius:9px}
+.corridor-case .nv-film-note a{display:inline-block;white-space:nowrap}
+@media(max-width:700px){.corridor-cover{grid-column:1/-1}}
