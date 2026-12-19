@@ -124,3 +124,15 @@
 .vy-map{display:grid;align-items:center;min-width:0;background:radial-gradient(ellipse,#2c4a37,#1a2a21 78%);border-left:1px solid var(--nv-border)}
 .vy-map svg{display:block;width:100%;height:auto}
 @media(max-width:650px){.vy-scene{grid-template-columns:1fr}.vy-map{border-left:0;border-top:1px solid var(--nv-border)}}
+.vy-video-link{display:flex;min-height:180px;gap:16px;align-items:center;justify-content:center;padding:22px;text-decoration:none;color:#f0fff4;border:1px solid #4b6b55;border-radius:16px;background:radial-gradient(ellipse at 40% 50%,#304f3a,#192820 70%);font-size:clamp(.98rem,2vw,1.28rem);font-weight:650}
+.vy-video-link:hover{border-color:#a9e8bc;color:#fff}
+.vy-video-link small{display:block;color:#c2e1cb;font-weight:500;font-size:.79rem;margin-top:3px}
+.vy-play{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#11261a;background:#a9e8bc;flex:none;font-size:1.1rem}
+.vy-architecture{margin:16px 0 0;max-width:810px}
+.vy-architecture img{display:block;width:100%;height:auto;background:white;border:1px solid var(--nv-border);border-radius:14px}
+.vy-architecture figcaption{margin-top:9px;color:var(--nv-muted);font-size:.86rem}
+.vy-architecture figcaption a{display:inline-block;color:var(--nv-gold);text-underline-offset:3px}
+.vy-gallery figure{display:flex;flex-direction:column;align-items:stretch}
+.vy-gallery a{background:#24352a}
+.vy-gallery img{aspect-ratio:4/5;object-fit:contain;object-position:center;padding:10px}
+@media(max-width:700px){.vy-gallery figure{display:grid;grid-template-columns:minmax(100px,.85fr) minmax(0,1fr)}}

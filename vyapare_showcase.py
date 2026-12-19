@@ -1,6 +1,8 @@
 """VyaparE case study, based on the team's SIH 2026 idea deck."""
 from html import escape
 
+DEMO = "https://docs.google.com/videos/d/1HDjiRq2QJcfUu99wQXnT5kerHHJqdLZsS7nbS89Q_g4/play"
+
 WORKFLOW = (
     ('Enter three details', 'Start with a district, block, or village, the business idea, and the amount of money available upfront.'),
     ('Check the local market', 'Use local data to estimate demand, show nearby competition, and flag things worth checking, such as seasonality or supply costs.'),
@@ -41,7 +43,8 @@ def showcase(breadcrumb, share):
       <p class="nv-lead">Before you borrow, know your business.</p>
       <p class="nv-summary">VyaparE is a prototype for first-time entrepreneurs in rural and semi-urban India. It connects two questions people often have to answer separately: Is there room for my business here, and can I afford to start it?</p>
       <div class="nv-actions">
-        <a class="nv-primary" href="#vyapare-flow">See the workflow <span aria-hidden="true">↓</span></a>
+        <a class="nv-primary" href="#vyapare-demo">Watch demo <span aria-hidden="true">↓</span></a>
+        <a class="cf-action" href="#vyapare-flow">Workflow <span aria-hidden="true">↓</span></a>
         <a class="cf-action" href="#vyapare-data">Explore the data <span aria-hidden="true">↓</span></a>
         {share}
       </div>
@@ -54,8 +57,36 @@ def showcase(breadcrumb, share):
       <div><dt>Architecture</dt><dd class="nv-chips"><span>Flutter</span><span>Express</span><span>PostGIS</span><span>Python</span><span>Supabase</span></dd></div>
     </dl>
   </header>
+  <section class="nv-section" id="vyapare-demo" aria-labelledby="vy-demo-heading">
+    <div class="nv-heading"><p class="nv-kicker">01 / DEMO</p><h2 id="vy-demo-heading">See the original VyaparE prototype</h2></div>
+    <a class="vy-video-link" href="{DEMO}">
+      <span class="vy-play" aria-hidden="true">▶</span>
+      <span>Watch the SIH demo <small>Opens in Google Vids ↗</small></span>
+    </a>
+    <p class="nv-film-note">Original demo linked in the team's SIH 2026 submission.</p>
+    <div class="nv-gallery vy-gallery" aria-label="Screenshots from the original VyaparE demo">
+      <figure>
+        <a href="/assets/vyapare-demo-language.webp" aria-label="Open the language selection screenshot">
+          <img src="/assets/vyapare-demo-language.webp" width="340" height="644" loading="lazy" decoding="async" alt="VyaparE language selection screen with Marathi selected.">
+        </a>
+        <figcaption><strong>Pick a language</strong><span>The prototype shows its regional-language options, with Marathi selected in the demo.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/vyapare-demo-capital.webp" aria-label="Open the available capital screenshot">
+          <img src="/assets/vyapare-demo-capital.webp" width="340" height="644" loading="lazy" decoding="async" alt="Marathi form for entering available startup capital using presets or a keypad.">
+        </a>
+        <figcaption><strong>Set the starting budget</strong><span>Enter available capital with a preset or the numeric keypad.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/vyapare-demo-results.webp" aria-label="Open the feasibility results screenshot">
+          <img src="/assets/vyapare-demo-results.webp" width="340" height="644" loading="lazy" decoding="async" alt="Prototype feasibility results for a dairy business in Alibag with an adjustable capital slider.">
+        </a>
+        <figcaption><strong>Compare the results</strong><span>The demo shows a feasibility score and an adjustable budget. The figures are examples, not lending advice.</span></figcaption>
+      </figure>
+    </div>
+  </section>
   <section class="nv-section" aria-labelledby="vy-example">
-    <div class="nv-heading"><p class="nv-kicker">01 / EXAMPLE</p><h2 id="vy-example">Could a new flour mill work here?</h2></div>
+    <div class="nv-heading"><p class="nv-kicker">02 / EXAMPLE</p><h2 id="vy-example">Could a new flour mill work here?</h2></div>
     <div class="vy-scene">
       <div class="vy-example-copy">
         <p class="nv-kicker">ILLUSTRATIVE SCENARIO</p>
@@ -75,23 +106,29 @@ def showcase(breadcrumb, share):
     </div>
   </section>
   <section class="nv-section nv-reading" aria-labelledby="vy-problem">
-    <div class="nv-heading"><p class="nv-kicker">02 / THE PROBLEM</p><h2 id="vy-problem">A general business plan misses what’s nearby</h2></div>
+    <div class="nv-heading"><p class="nv-kicker">03 / THE PROBLEM</p><h2 id="vy-problem">A general business plan misses what’s nearby</h2></div>
     <p>Two villages can have different competitors, market access, and costs even if they're in the same district. VyaparE starts with the user's location and puts the local picture alongside the budget, so the entrepreneur can see what to confirm before committing money.</p>
   </section>
   <section class="nv-section" id="vyapare-flow" aria-labelledby="vy-flow">
-    <div class="nv-heading"><p class="nv-kicker">03 / THE WORKFLOW</p><h2 id="vy-flow">From business idea to a plan you can compare</h2></div>
+    <div class="nv-heading"><p class="nv-kicker">04 / THE WORKFLOW</p><h2 id="vy-flow">From business idea to a plan you can compare</h2></div>
     <ol class="nv-steps">{steps}</ol>
   </section>
   <section class="nv-section" id="vyapare-data" aria-labelledby="vy-data">
-    <div class="nv-heading"><p class="nv-kicker">04 / DATA SOURCES</p><h2 id="vy-data">What goes into the local assessment</h2></div>
+    <div class="nv-heading"><p class="nv-kicker">05 / DATA SOURCES</p><h2 id="vy-data">What goes into the local assessment</h2></div>
     <dl class="nv-stack">{grid(DATA)}</dl>
   </section>
   <section class="nv-section" aria-labelledby="vy-tech">
-    <div class="nv-heading"><p class="nv-kicker">05 / TECHNICAL APPROACH</p><h2 id="vy-tech">What each technology does</h2></div>
+    <div class="nv-heading"><p class="nv-kicker">06 / TECHNICAL APPROACH</p><h2 id="vy-tech">What each technology does</h2></div>
     <dl class="nv-stack">{grid(STACK)}</dl>
+    <figure class="vy-architecture">
+      <a href="/assets/vyapare-sih-architecture.webp" aria-label="Open full-size SIH architecture diagram">
+        <img src="/assets/vyapare-sih-architecture.webp" width="1190" height="1070" loading="lazy" decoding="async" alt="SIH architecture diagram: local data and user inputs flow into feasibility scoring, a rules-based repayment calculator, and a separate explanation layer.">
+      </a>
+      <figcaption>Architecture diagram from our SIH 2026 presentation. The score and loan figures are examples, not verified outcomes. <a href="/assets/vyapare-sih-architecture.webp">View full size ↗</a></figcaption>
+    </figure>
   </section>
   <section class="nv-section nv-reading" aria-labelledby="vy-takeaway">
-    <div class="nv-heading"><p class="nv-kicker">06 / ENGINEERING TAKEAWAY</p><h2 id="vy-takeaway">Keep the forecast separate from the math</h2></div>
+    <div class="nv-heading"><p class="nv-kicker">07 / ENGINEERING TAKEAWAY</p><h2 id="vy-takeaway">Keep the forecast separate from the math</h2></div>
     <p>Market signals are estimates, but repayment math should be reproducible from the same inputs. The design uses a rules-based calculator for costs and repayments. Learning how to weight the market signals with XGBoost or LightGBM was future work in the submission.</p>
     <p class="nv-boundary"><strong>Planning tool, not a lender.</strong> Estimates don’t promise demand, profitability, loan approval, or official scheme eligibility.</p>
   </section>
