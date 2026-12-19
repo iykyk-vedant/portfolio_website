@@ -2,6 +2,7 @@
 from html import escape as esc
 from nivasa_showcase import showcase
 from amaze_showcase import showcase as amaze_showcase
+from vyapare_showcase import showcase as vyapare_showcase
 from math import cos, sin, pi
 import re
 import textwrap
@@ -227,6 +228,8 @@ def case(i,w):
         return showcase(crumb('Works', '/works', title), share())
     if i == 3:
         return amaze_showcase(crumb('Works', '/works', title), share())
+    if i == 4:
+        return vyapare_showcase(crumb('Works', '/works', title), share())
     link='' if not url else '<a class="cf-action" href="'+esc(url)+'">'+('↗ Showcase' if 'ethglobal' in url else ('↗ Gerrit' if 'gerrit' in url else '⌘ Source'))+'</a>'
     paragraphs=bodyp('Project overview',explain)
     if i==1:

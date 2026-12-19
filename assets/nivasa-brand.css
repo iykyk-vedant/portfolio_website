@@ -106,3 +106,21 @@
 .amaze-case .nv-film-note a{display:inline-block;white-space:nowrap}
 .amaze-cover img{display:block;width:100%;height:auto;border-radius:9px}
 @media(max-width:700px){.amaze-cover{grid-column:1/-1}.amaze-cover img{max-height:190px;object-fit:cover}}
+
+/* VyaparE case study: map-inspired accent and illustrative market scene. */
+.vy-case{--nv-gold:#a9e8bc;--nv-border:#38473e;--nv-muted:#becbc2;--nv-card:#1b251f}
+.vy-case .nv-meta{background:linear-gradient(150deg,#26362a,var(--nv-card))}
+.vy-case .nv-chips span{border-color:#4b6b55;color:#e1f4e7}
+.vy-case .nv-actions .nv-primary{color:#11261a}
+.vy-case .nv-actions .nv-primary:hover{background:#cdf4d8;border-color:#cdf4d8}
+.vy-case .nv-actions .cf-action{background:#222e25;border-color:#4b6b55}
+.vy-case .nv-actions .cf-action:hover{background:#2d4032;border-color:#91bf9f}
+.vy-case .nv-boundary strong{color:var(--nv-gold)}
+.vy-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);overflow:hidden;border:1px solid var(--nv-border);border-radius:18px;background:#19271f}
+.vy-example-copy{padding:clamp(16px,3vw,28px);align-self:center;color:var(--nv-muted)}
+.vy-example-copy>p{margin:0 0 10px}
+.vy-signals{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0 0}
+.vy-signals li{border:1px solid #4b6b55;border-radius:999px;padding:3px 8px;color:#e6f4ea;font-size:.76rem}
+.vy-map{display:grid;align-items:center;min-width:0;background:radial-gradient(ellipse,#2c4a37,#1a2a21 78%);border-left:1px solid var(--nv-border)}
+.vy-map svg{display:block;width:100%;height:auto}
+@media(max-width:650px){.vy-scene{grid-template-columns:1fr}.vy-map{border-left:0;border-top:1px solid var(--nv-border)}}
