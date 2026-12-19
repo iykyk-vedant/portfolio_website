@@ -92,3 +92,17 @@
   .nv-gallery figure{display:grid;grid-template-columns:minmax(105px,.85fr) minmax(0,1fr);align-items:center}
 }
 @media(max-width:480px){.nv-stack,.nv-steps{grid-template-columns:1fr}.nv-section{padding:22px 0}}
+
+/* Amaze on Work shares the project showcase layout with a cool accent. */
+.amaze-case{--nv-gold:#9bdeed;--nv-border:#303e46;--nv-muted:#b7c3ca;--nv-card:#192125}
+.amaze-case .nv-hero h1{font-size:clamp(2.65rem,6.7vw,4.85rem)}
+.amaze-case .nv-meta{background:linear-gradient(150deg,#202d33,var(--nv-card))}
+.amaze-case .nv-chips span{border-color:#4a5d64;color:#e0f0f4}
+.amaze-case .nv-actions .nv-primary{color:#0d2831}
+.amaze-case .nv-actions .nv-primary:hover{background:#c6f0fa;border-color:#c6f0fa;color:#0d2831}
+.amaze-case .nv-actions .cf-action{background:#202a30;border-color:#4a5d64}
+.amaze-case .nv-actions .cf-action:hover{background:#2c3c45;border-color:#81b1bf}
+.amaze-case .nv-film{background:#10181b}
+.amaze-case .nv-film-note a{display:inline-block;white-space:nowrap}
+.amaze-cover img{display:block;width:100%;height:auto;border-radius:9px}
+@media(max-width:700px){.amaze-cover{grid-column:1/-1}.amaze-cover img{max-height:190px;object-fit:cover}}
