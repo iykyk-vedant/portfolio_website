@@ -1,5 +1,6 @@
 """Portfolio catalogs, case studies, articles and reading shelf. All graphic compositions are original."""
 from html import escape as esc
+from nivasa_showcase import showcase
 from math import cos, sin, pi
 import re
 import textwrap
@@ -221,12 +222,11 @@ def share(): return '<button type="button" class="cf-action" data-cf-share aria-
 def bodyp(h,p):return '<h2>'+esc(h)+'</h2><p>'+esc(p)+'</p>'
 def case(i,w):
     title,cat,status,desc,tags,explain,url=w
+    if i == 0:
+        return showcase(crumb('Works', '/works', title), share())
     link='' if not url else '<a class="cf-action" href="'+esc(url)+'">'+('↗ Showcase' if 'ethglobal' in url else ('↗ Gerrit' if 'gerrit' in url else '⌘ Source'))+'</a>'
     paragraphs=bodyp('Project overview',explain)
-    if i==0:
-        paragraphs+=bodyp('From documents to issuance','I used 0G AI to help analyze property documentation. Hedera Asset Tokenization Studio (ATS) handled gated issuance, so the platform could restrict when tokenized assets were issued.')
-        paragraphs+=bodyp('Keeping the records connected','I designed the asset lifecycle so someone reviewing a property could trace its documentation, the assets issued against it and the associated investor rights.')
-    elif i==1:
+    if i==1:
         paragraphs+=bodyp('When the connection drops','The browser queues attendance submissions in IndexedDB. Once the connection returns, OpenAttend retries the queued requests automatically, without asking the user to enter attendance again.')
         paragraphs+=bodyp('When the same request arrives twice','A request can succeed on the server even if the browser never receives the response. I combined the fields that identify an attendance record into a natural key and used SHA-256 hashing to detect repeat submissions. The server can reject the duplicate instead of creating a second record.')
     elif i==2: paragraphs+=bodyp('Two legs, one outcome','The prototype models both sides of a payment-versus-payment exchange. Separating authorization from visibility keeps a participant’s ability to approve a transaction distinct from its ability to read sensitive information.')
@@ -239,11 +239,8 @@ def case(i,w):
     elif i<8:paragraphs+=bodyp('The engineering question',desc)
     else:paragraphs+=bodyp('Design direction','The thumbnail above is an original interface sketch for this concept. It is a stand-in for a future project write-up, rather than a screenshot of a production deployment.')
     nxt='/works/'+slug(W[(i+1)%len(W)][0])
-    brand = slug(title) == 'nivasa'
-    logo = '<img class="cf-nivasa-logo" src="/assets/nivasa-logo.webp" width="400" height="400" alt="">' if brand else ''
-    cover = ('<img class="cf-nivasa-banner" src="/assets/nivasa-cover.webp" width="1440" height="810" '
-             'alt="NIVASA cover with a gold roof mark and a city skyline" fetchpriority="high">') if brand else project_art(i,title)
-    return ('<article class="cf-detail cf-case">'+crumb('Works','/works',title)+f'<header class="cf-detail-head">{logo}<h1>{esc(title)}</h1><p>{esc(desc)}</p></header>'+
+    cover = project_art(i,title)
+    return ('<article class="cf-detail cf-case">'+crumb('Works','/works',title)+f'<header class="cf-detail-head"><h1>{esc(title)}</h1><p>{esc(desc)}</p></header>'+
         f'<div class="cf-toolbar"><span class="cf-state"><i></i>{esc(status)}</span><div>{link}{share()}</div></div><div class="cf-cover">{cover}</div>'+tokens(tags.split('|'))+
         '<div class="cf-prose">'+paragraphs+'</div><div class="cf-pager"><a href="/works">← All works</a><a href="'+nxt+'">Next project →</a></div></article>')
 def article(i,a):
